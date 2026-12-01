@@ -577,6 +577,12 @@
                 </svg>
                 Калібр
             </button>
+            <button type="button" class="btn-tool btn-kalibr" onclick="selectTool('x101', this)">
+                <svg width="20" height="20" viewBox="0 0 100 100">
+                    <path fill="#ffffff" stroke="#0f172a" stroke-width="4" stroke-linejoin="round" d="M50 10 L56 20 L56 46 L86 55 L84 62 L56 54 L55 78 L63 83 L62 89 L53 87 L53 92 L47 92 L47 87 L38 89 L37 83 L45 78 L44 54 L16 62 L14 55 L44 46 L44 20 Z"/>
+                </svg>
+                Х-101
+            </button>
             <button type="button" class="btn-tool btn-recon" onclick="selectTool('recon', this)">
                 <svg width="20" height="20" viewBox="0 0 100 100">
                     <path fill="#ffffff" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round" d="M50 10 C53 10 55 17 55 26 L55 38 L94 42 L94 50 L55 48 L54 74 L68 86 L65 92 L50 81 L35 92 L32 86 L46 74 L45 48 L6 50 L6 42 L45 38 L45 26 C45 17 47 10 50 10 Z"/>
@@ -677,6 +683,12 @@
                 </div>
                 <div class="legend-item">
                     <svg width="22" height="22" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 12px rgba(239, 68, 68, 1)) drop-shadow(0 0 5px rgba(220, 38, 38, 0.95)) drop-shadow(0 0 2px rgba(255, 255, 255, 0.9));">
+                        <path fill="#ffffff" stroke="#0f172a" stroke-width="4" stroke-linejoin="round" d="M50 10 L56 20 L56 46 L86 55 L84 62 L56 54 L55 78 L63 83 L62 89 L53 87 L53 92 L47 92 L47 87 L38 89 L37 83 L45 78 L44 54 L16 62 L14 55 L44 46 L44 20 Z"/>
+                    </svg>
+                    Х-101
+                </div>
+                <div class="legend-item">
+                    <svg width="22" height="22" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 12px rgba(239, 68, 68, 1)) drop-shadow(0 0 5px rgba(220, 38, 38, 0.95)) drop-shadow(0 0 2px rgba(255, 255, 255, 0.9));">
                         <path fill="#ffffff" stroke="#0f172a" stroke-width="4" stroke-linejoin="round" d="M50 10 C53 10 55 17 55 26 L55 38 L94 42 L94 50 L55 48 L54 74 L68 86 L65 92 L50 81 L35 92 L32 86 L46 74 L45 48 L6 50 L6 42 L45 38 L45 26 C45 17 47 10 50 10 Z"/>
                     </svg>
                     Розвідник
@@ -733,7 +745,7 @@
     </div>
 
     <footer>
-        <div>💙💛 Разом до Перемоги!</div>
+        КРИВИЙ РІГ MONITORING • Дані меж: OpenStreetMap / Overpass API
     </footer>
 
     <script>
@@ -876,6 +888,72 @@
             }
         }, { passive: true });
 
+        const targetConfigs = {
+            geran: {
+                name: 'Герань-2',
+                defaultSpeed: 180,
+                defaultAltitude: 1200,
+                svg: `<svg width="36" height="36" viewBox="0 0 100 100">
+                    <path fill="#ffffff" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round" d="M50 8 C53 8 54 14 54 22 L88 64 L88 73 L59 73 L57 64 L54 78 L46 78 L43 64 L41 73 L12 73 L12 64 L46 22 C46 14 47 8 50 8 Z"/>
+                    <rect x="48" y="78" width="4" height="7" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+                    <rect x="34" y="84" width="32" height="4.5" rx="2" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+                </svg>`
+            },
+            banderol: {
+                name: 'Бандероль',
+                defaultSpeed: 500,
+                defaultAltitude: 1500,
+                svg: `<svg width="36" height="36" viewBox="0 0 100 100">
+                    <path fill="#ffffff" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round" d="M50 8 C56 14 58 24 58 36 L58 46 L88 53 L86 62 L58 57 L58 76 L72 79 L71 86 L58 84 L56 92 L44 92 L42 84 L29 86 L28 79 L42 76 L42 57 L14 62 L12 53 L42 46 L42 36 C42 24 44 14 50 8 Z"/>
+                </svg>`
+            },
+            jet: {
+                name: 'Реактивний Шахед',
+                defaultSpeed: 550,
+                defaultAltitude: 2000,
+                svg: `<svg width="36" height="36" viewBox="0 0 100 100">
+                    <path fill="#ffffff" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round" d="M50 6 C54 6 55 15 55 25 L90 66 L90 75 L59 71 L56 86 L44 86 L41 71 L10 75 L10 66 L45 25 C45 15 46 6 50 6 Z"/>
+                </svg>`
+            },
+            iskander: {
+                name: 'Іскандер-М',
+                defaultSpeed: 2400,
+                defaultAltitude: 25000,
+                svg: `<svg width="36" height="36" viewBox="0 0 100 100">
+                    <path fill="#ffffff" stroke="#0f172a" stroke-width="4" stroke-linejoin="round" d="M47 8 L53 8 L57 26 L58 74 L68 82 L68 89 L59 89 L59 93 L41 93 L41 89 L32 89 L32 82 L42 74 L43 26 Z"/>
+                </svg>`
+            },
+            kalibr: {
+                name: 'Калібр',
+                defaultSpeed: 800,
+                defaultAltitude: 100,
+                svg: `<svg width="36" height="36" viewBox="0 0 100 100">
+                    <path fill="#ffffff" stroke="#0f172a" stroke-width="4.5" stroke-linejoin="round" d="M50 10 L57 20 L57 52 L85 60 L83 68 L57 63 L57 82 L64 85 L64 93 L36 93 L36 85 L43 82 L43 63 L17 68 L15 60 L43 52 L43 20 Z"/>
+                </svg>`
+            },
+            x101: {
+                name: 'Х-101',
+                defaultSpeed: 720,
+                defaultAltitude: 100,
+                svg: `<svg width="36" height="36" viewBox="0 0 100 100">
+                    <path fill="#ffffff" stroke="#0f172a" stroke-width="4" stroke-linejoin="round" d="M50 10 L56 20 L56 46 L86 55 L84 62 L56 54 L55 78 L63 83 L62 89 L53 87 L53 92 L47 92 L47 87 L38 89 L37 83 L45 78 L44 54 L16 62 L14 55 L44 46 L44 20 Z"/>
+                </svg>`
+            },
+            recon: {
+                name: 'Розвідник',
+                defaultSpeed: 120,
+                defaultAltitude: 2500,
+                svg: `<svg width="36" height="36" viewBox="0 0 100 100">
+                    <path fill="#ffffff" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round" d="M50 10 C53 10 55 17 55 26 L55 38 L94 42 L94 50 L55 48 L54 74 L68 86 L65 92 L50 81 L35 92 L32 86 L46 74 L45 48 L6 50 L6 42 L45 38 L45 26 C45 17 47 10 50 10 Z"/>
+                </svg>`
+            }
+        };
+
+        let selectedToolKey = 'geran';
+        let selectedTargetKey = null;
+        let aimClickMode = false;
+        const markers = new Map();
+
         function sanitizeCount(val) {
             const n = Math.round(Number(val));
             if (!Number.isFinite(n) || n < 1) return 1;
@@ -923,6 +1001,90 @@
                 chips.push(`<span class="air-chip">${cnt}x ${name}</span>`);
             });
             breakdownEl.innerHTML = chips.join('');
+        }
+
+        function applyMarkerTransform(item) {
+            if (!item || !item.marker) return;
+            const el = item.marker.getElement();
+            if (!el) return;
+            const wrap = el.querySelector('.target-icon-wrap');
+            if (wrap) {
+                wrap.style.transform = `rotate(${item.angle || 0}deg)`;
+                wrap.classList.toggle('editable', isOperator);
+                wrap.classList.toggle('active-marker', item.id === selectedTargetKey);
+            }
+        }
+
+        function updateCourseLine(item) {
+            if (!item) return;
+            if (item.courseLine) {
+                map.removeLayer(item.courseLine);
+                item.courseLine = null;
+            }
+            if (!isOperator || item.id !== selectedTargetKey) return;
+            const latlng = item.marker.getLatLng();
+            const rad = ((item.angle || 0) * Math.PI) / 180;
+            const distDeg = 0.35;
+            const endLat = latlng.lat + Math.cos(rad) * distDeg;
+            const endLng = latlng.lng + Math.sin(rad) * distDeg;
+            item.courseLine = L.polyline([latlng, [endLat, endLng]], {
+                pane: 'courseLinePane',
+                color: '#facc15',
+                weight: 2,
+                dashArray: '6 5',
+                opacity: 0.9
+            }).addTo(map);
+        }
+
+        function updateTrailLine(item) {
+            if (!item) return;
+            if (item.trailLine && (!item.trail || item.trail.length < 2)) {
+                map.removeLayer(item.trailLine);
+                item.trailLine = null;
+                return;
+            }
+            if (!item.trail || item.trail.length < 2) return;
+            if (!item.trailLine) {
+                item.trailLine = L.polyline(item.trail, {
+                    pane: 'trailLinePane',
+                    color: '#f87171',
+                    weight: 2,
+                    opacity: 0.65
+                }).addTo(map);
+            } else {
+                item.trailLine.setLatLngs(item.trail);
+            }
+        }
+
+        function syncAutoFlyUI() {
+            const btn = document.getElementById('btnAutoFly');
+            if (!btn) return;
+            const sel = selectedTargetKey ? markers.get(selectedTargetKey) : null;
+            const active = !!(sel && sel.autoFly);
+            btn.classList.toggle('active', active);
+            btn.innerHTML = active
+                ? '<i class="fa-solid fa-paper-plane"></i> Автополёт: увімк'
+                : '<i class="fa-solid fa-paper-plane"></i> Автополёт: вимк';
+        }
+
+        function syncAimClickUI() {
+            const btn = document.getElementById('btnAimClick');
+            const mapEl = document.getElementById('map');
+            if (btn) {
+                btn.classList.toggle('active', aimClickMode);
+                btn.innerHTML = aimClickMode
+                    ? '<i class="fa-solid fa-crosshairs"></i> Курс за кліком: увімк'
+                    : '<i class="fa-solid fa-crosshairs"></i> Курс за кліком: вимк';
+            }
+            if (mapEl) mapEl.classList.toggle('aim-mode', aimClickMode);
+        }
+
+        function syncDeleteSelectedUI() {
+            const hasSel = !!(selectedTargetKey && markers.has(selectedTargetKey));
+            ['btnDeleteSelected', 'btnLostSelected', 'btnAirDefSelected'].forEach(id => {
+                const b = document.getElementById(id);
+                if (b) b.disabled = !hasSel;
+            });
         }
 
         function updateRoleUI() {
@@ -1390,1216 +1552,333 @@
 
         const solidContour = buildContinuousPolygon(krGeoJson);
         const krBorder = L.polyline(solidContour, { pane: 'borderPane', color: '#ef4444', weight: 3, opacity: 0.95 }).addTo(map);
-        const krZone = L.polygon(solidContour, { pane: 'zonePane', color: '#ef4444', fillColor: '#dc2626', fillOpacity: 0.45, weight: 1.5 }).addTo(map);
+        const krZone = L.polygon(solidContour, {
+            pane: 'zonePane',
+            color: '#ef4444',
+            fillColor: '#dc2626',
+            fillOpacity: 0.24,
+            weight: 1.5
+        }).addTo(map);
 
-        if (dniproContour.length > 0 && solidContour.length > 0) {
-            const combinedBounds = dniproBorder.getBounds().extend(krBorder.getBounds());
-            map.fitBounds(combinedBounds, { padding: [20, 20] });
-        } else if (dniproContour.length > 0) {
-            map.fitBounds(dniproBorder.getBounds(), { padding: [20, 20] });
-        } else if (solidContour.length > 0) {
-            map.fitBounds(krBorder.getBounds(), { padding: [25, 25] });
-        }
-
-        const settlements = [
-            { name: 'Радушне', lat: 47.8065, lng: 33.4285, radiusKm: 6 },
-            { name: 'Кривий Ріг', lat: 47.9105, lng: 33.3918, radiusKm: 13 },
-            { name: 'Інгулець', lat: 47.6850, lng: 33.1750, radiusKm: 6 },
-            { name: 'Апостолове', lat: 47.6550, lng: 33.7150, radiusKm: 8 },
-            { name: 'Зеленодольськ', lat: 47.5520, lng: 33.6350, radiusKm: 7 },
-            { name: 'Широке', lat: 47.6820, lng: 33.2680, radiusKm: 7 },
-            { name: 'Софіївка', lat: 48.0550, lng: 33.8900, radiusKm: 7 },
-            { name: 'Лозуватка', lat: 48.0420, lng: 33.2750, radiusKm: 6 },
-            { name: 'Грушівка', lat: 47.5650, lng: 33.8750, radiusKm: 6 },
-            { name: 'Карпівка', lat: 47.8950, lng: 33.1450, radiusKm: 6 },
-            { name: 'Нива Трудова', lat: 47.6150, lng: 33.5450, radiusKm: 6 },
-            { name: 'Вакулове', lat: 48.2080, lng: 33.9150, radiusKm: 6 },
-            { name: 'Христофорівка', lat: 48.0350, lng: 33.4550, radiusKm: 6 },
-            { name: 'Веселе', lat: 47.8250, lng: 33.6650, radiusKm: 6 },
-            { name: 'Дніпро', lat: 48.4647, lng: 35.0462, radiusKm: 18 },
-            { name: 'Кам’янське', lat: 48.5166, lng: 34.6136, radiusKm: 12 },
-            { name: 'Самар', lat: 48.6344, lng: 35.2528, radiusKm: 10 },
-            { name: 'Павлоград', lat: 48.5236, lng: 35.8700, radiusKm: 11 },
-            { name: 'Нікополь', lat: 47.5712, lng: 34.3964, radiusKm: 10 },
-            { name: 'Марганець', lat: 47.6378, lng: 34.6147, radiusKm: 8 },
-            { name: 'Покров', lat: 47.6514, lng: 34.0939, radiusKm: 8 },
-            { name: 'Синельникове', lat: 48.3167, lng: 35.5167, radiusKm: 9 },
-            { name: 'П’ятихатки', lat: 48.4106, lng: 33.7044, radiusKm: 8 },
-            { name: 'Жовті Води', lat: 48.3472, lng: 33.5044, radiusKm: 7 },
-            { name: 'Запоріжжя', lat: 47.8388, lng: 35.1396, radiusKm: 18 },
-            { name: 'Вільнянськ', lat: 47.9453, lng: 35.4306, radiusKm: 8 },
-            { name: 'Оріхів', lat: 47.5656, lng: 35.7833, radiusKm: 8 },
-            { name: 'Гуляйполе', lat: 47.6561, lng: 36.2625, radiusKm: 8 },
-            { name: 'Василівка', lat: 47.4369, lng: 35.2764, radiusKm: 8 },
-            { name: 'Енергодар', lat: 47.4989, lng: 34.6558, radiusKm: 8 },
-            { name: 'Кропивницький', lat: 48.5079, lng: 32.2623, radiusKm: 14 },
-            { name: 'Олександрія', lat: 48.6686, lng: 33.1156, radiusKm: 10 },
-            { name: 'Миколаїв', lat: 46.9750, lng: 31.9946, radiusKm: 16 },
-            { name: 'Херсон', lat: 46.6354, lng: 32.6169, radiusKm: 15 }
-        ];
-
-        function distanceKm(lat1, lng1, lat2, lng2) {
-            const R = 6371;
-            const dLat = (lat2 - lat1) * Math.PI / 180;
-            const dLng = (lng2 - lng1) * Math.PI / 180;
-            const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLng / 2) ** 2;
-            return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-        }
-
-        function formatEtaText(distKm, speedKmh) {
-            const speed = Number(speedKmh);
-            if (!Number.isFinite(distKm) || distKm <= 0.1) return 'на місці (< 1 хв)';
-            if (!Number.isFinite(speed) || speed <= 0) return 'швидкість 0';
-            const totalMinutes = Math.round((distKm / speed) * 60);
-            if (totalMinutes < 1) return '< 1 хв';
-            if (totalMinutes < 60) return `~${totalMinutes} хв`;
-            const hours = Math.floor(totalMinutes / 60);
-            const mins = totalMinutes % 60;
-            return mins > 0 ? `~${hours} год ${mins} хв` : `~${hours} год`;
-        }
-
-        function getDestinationEtaSummary(lat, lng, speedKmh, destLat, destLng) {
-            if (!Number.isFinite(destLat) || !Number.isFinite(destLng)) return null;
-            const distKm = distanceKm(lat, lng, destLat, destLng);
-            const etaText = formatEtaText(distKm, speedKmh);
-            return `${distKm.toFixed(1)} км • ${etaText}`;
-        }
-
-        function bearingDeg(lat1, lng1, lat2, lng2) {
-            const φ1 = lat1 * Math.PI / 180;
-            const φ2 = lat2 * Math.PI / 180;
-            const Δλ = (lng2 - lng1) * Math.PI / 180;
-            const y = Math.sin(Δλ) * Math.cos(φ2);
-            const x = Math.cos(φ1) * Math.sin(φ2) - Math.sin(φ1) * Math.cos(φ2) * Math.cos(Δλ);
-            return Math.atan2(y, x) * 180 / Math.PI;
-        }
-
-        function angleDiffDeg(a, b) {
-            let diff = ((a - b + 540) % 360) - 180;
-            return Math.abs(diff);
-        }
-
-        function resolveCourseTargetName(lat, lng, angleDeg, destLat = null, destLng = null) {
-            if (Number.isFinite(destLat) && Number.isFinite(destLng)) {
-                const destLoc = resolveLocationName({ lat: destLat, lng: destLng });
-                return `на ${destLoc}`;
-            }
-
-            const normAngle = ((Number(angleDeg) || 0) % 360 + 360) % 360;
-            let bestPlace = null;
-            let bestScore = Infinity;
-
-            for (const place of settlements) {
-                const dist = distanceKm(lat, lng, place.lat, place.lng);
-                if (dist < 4) continue;
-                const brg = (bearingDeg(lat, lng, place.lat, place.lng) + 360) % 360;
-                const diff = angleDiffDeg(normAngle, brg);
-                const maxCone = dist < 45 ? 28 : 22;
-                if (diff <= maxCone) {
-                    const score = diff * 2.2 + dist * 0.08;
-                    if (score < bestScore) {
-                        bestScore = score;
-                        bestPlace = place.name;
-                    }
-                }
-            }
-
-            if (bestPlace) return `на ${bestPlace}`;
-
-            const sectors = [
-                { min: 337.5, max: 360, label: 'північний курс' },
-                { min: 0, max: 22.5, label: 'північний курс' },
-                { min: 22.5, max: 67.5, label: 'північно-східний курс' },
-                { min: 67.5, max: 112.5, label: 'східний курс' },
-                { min: 112.5, max: 157.5, label: 'південно-східний курс' },
-                { min: 157.5, max: 202.5, label: 'південний курс' },
-                { min: 202.5, max: 247.5, label: 'південно-західний курс' },
-                { min: 247.5, max: 292.5, label: 'західний курс' },
-                { min: 292.5, max: 337.5, label: 'північно-західний курс' }
-            ];
-            for (const s of sectors) {
-                if (normAngle >= s.min && normAngle < s.max) return s.label;
-            }
-            return 'курс уточнюється';
-        }
-
-        function resolveLocationName(latlng) {
-            let closest = null, minDist = Infinity;
-            for (const place of settlements) {
-                const d = distanceKm(latlng.lat, latlng.lng, place.lat, place.lng);
-                if (d < minDist) { minDist = d; closest = place; }
-            }
-            if (!closest) return 'сектор КР';
-            return minDist <= closest.radiusKm ? closest.name : `р-н ${closest.name}`;
-        }
-
-        function nowTimeStr() {
-            const now = new Date();
-            return now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
-        }
-
-        function appendFeedEntry(entry) {
-            const feed = document.getElementById('feedList');
-            const div = document.createElement('div');
-            div.className = `feed-item ${entry.feedClass || ''}`;
-            div.innerHTML = `<div class="feed-time">${entry.timeStr}</div><div class="feed-title" style="color:${entry.titleColor || '#ffffff'};">${entry.title}</div><div class="feed-desc">${entry.desc}</div>`;
-            feed.prepend(div);
-        }
-
-        function saveFeedEntry(entry) {
-            appendFeedEntry(entry);
-            if (firebaseConfigured && db && isOperator) {
-                db.ref('monitoring/feed').push(entry).catch(e => console.error(e));
-            }
-        }
-
-        const statusPalette = {
-            red: { fill: '#dc2626', stroke: '#ef4444', opacity: 0.48, dniproOpacity: 0.36, text: 'Тривога', badgeClass: 'badge badge-red', feedClass: '', color: '#f87171' },
-            yellow: { fill: '#ca8a04', stroke: '#eab308', opacity: 0.45, dniproOpacity: 0.32, text: 'Загроза', badgeClass: 'badge badge-yellow', feedClass: 'yellow-line', color: '#facc15' },
-            green: { fill: '#16a34a', stroke: '#22c55e', opacity: 0.42, dniproOpacity: 0.22, text: 'Відбій', badgeClass: 'badge badge-green', feedClass: 'green-line', color: '#4ade80' }
-        };
+        map.createPane('targetsPane');
+        map.getPane('targetsPane').style.zIndex = 460;
 
         let krStatus = 'red';
         let dniproStatus = 'green';
-        let initialRemoteStatusLoaded = false;
 
-        function triggerAlarmVoice(regionLabel, nextStatus) {
-            if (nextStatus === 'red') {
-                speakAlarmMessage(`Увага! Повітряна тривога! ${regionLabel}!`);
-            } else if (nextStatus === 'yellow') {
-                speakAlarmMessage(`Увага! Загроза! ${regionLabel}!`);
-            }
-        }
-
-        function applyStatusVisuals(statusKey) {
-            const cfg = statusPalette[statusKey] || statusPalette.red;
-            const badge = document.getElementById('badgeKr');
-            badge.className = `badge ${cfg.badgeClass.split(' ')[1]} ${isOperator ? 'clickable' : ''}`;
-            badge.innerText = cfg.text;
-            krZone.setStyle({ color: cfg.stroke, fillColor: cfg.fill, fillOpacity: cfg.opacity });
-            krBorder.setStyle({ color: cfg.stroke, opacity: 0.95 });
-        }
-
-        function applyDniproStatusVisuals(statusKey) {
-            const cfg = statusPalette[statusKey] || statusPalette.green;
-            const badge = document.getElementById('badgeDnipro');
-            badge.className = `badge ${cfg.badgeClass.split(' ')[1]} ${isOperator ? 'clickable' : ''}`;
-            badge.innerText = cfg.text;
-            dniproZone.setStyle({ color: cfg.stroke, fillColor: cfg.fill, fillOpacity: cfg.dniproOpacity });
-            dniproBorder.setStyle({ color: cfg.stroke, opacity: 0.92 });
-        }
-
-        function setKrStatus(nextStatus, fromRemote = false) {
-            if (!statusPalette[nextStatus]) return;
-            if (!fromRemote && firebaseConfigured && !isOperator) return;
-            const prevStatus = krStatus;
-            krStatus = nextStatus;
-            applyStatusVisuals(krStatus);
-
-            if (!fromRemote) {
-                if (nextStatus === 'red' || nextStatus === 'yellow') {
-                    triggerAlarmVoice('Криворізький район', nextStatus);
-                }
-                const cfg = statusPalette[krStatus];
-                if (firebaseConfigured && db) {
-                    db.ref('monitoring/status').set({
-                        value: krStatus,
-                        alertId: Date.now() + '_' + Math.random().toString(36).slice(2, 6)
-                    });
-                }
-                saveFeedEntry({
-                    timeStr: nowTimeStr(),
-                    title: 'Криворізький р-н (КР)',
-                    desc: `Статус: ${cfg.text}`,
-                    feedClass: cfg.feedClass,
-                    titleColor: cfg.color
-                });
-            } else if (initialRemoteStatusLoaded && prevStatus !== nextStatus && (nextStatus === 'red' || nextStatus === 'yellow')) {
-                triggerAlarmVoice('Криворізький район', nextStatus);
-            }
-        }
-
-        function setDniproStatus(nextStatus, fromRemote = false) {
-            if (!statusPalette[nextStatus]) return;
-            if (!fromRemote && firebaseConfigured && !isOperator) return;
-            const prevStatus = dniproStatus;
-            dniproStatus = nextStatus;
-            applyDniproStatusVisuals(dniproStatus);
-
-            if (!fromRemote) {
-                if (nextStatus === 'red' || nextStatus === 'yellow') {
-                    triggerAlarmVoice('Дніпропетровський район', nextStatus);
-                }
-                const cfg = statusPalette[dniproStatus];
-                if (firebaseConfigured && db) {
-                    db.ref('monitoring/dniproStatus').set({
-                        value: dniproStatus,
-                        alertId: Date.now() + '_' + Math.random().toString(36).slice(2, 6)
-                    });
-                }
-                saveFeedEntry({
-                    timeStr: nowTimeStr(),
-                    title: 'Дніпропетровський р-н',
-                    desc: `Статус: ${cfg.text}`,
-                    feedClass: cfg.feedClass,
-                    titleColor: cfg.color
-                });
-            } else if (initialRemoteStatusLoaded && prevStatus !== nextStatus && (nextStatus === 'red' || nextStatus === 'yellow')) {
-                triggerAlarmVoice('Дніпропетровський район', nextStatus);
-            }
-        }
-
-        function changeKrStatus() {
-            if (firebaseConfigured && !isOperator) return;
-            if (krStatus === 'red') setKrStatus('yellow');
-            else if (krStatus === 'yellow') setKrStatus('green');
-            else setKrStatus('red');
-        }
-
-        function changeDniproStatus() {
-            if (firebaseConfigured && !isOperator) return;
-            if (dniproStatus === 'red') setDniproStatus('yellow');
-            else if (dniproStatus === 'yellow') setDniproStatus('green');
-            else setDniproStatus('red');
-        }
-
-        const RED_TARGET_GLOW = 'drop-shadow(0 0 14px rgba(239, 68, 68, 1)) drop-shadow(0 0 6px rgba(220, 38, 38, 0.95)) drop-shadow(0 0 2px rgba(255, 255, 255, 0.9))';
-        const DARK_STROKE = '#0f172a';
-
-        const targetsData = {
-            geran: {
-                name: 'Герань-2',
-                glow: RED_TARGET_GLOW,
-                defaultSpeed: 185,
-                defaultAltitude: 800,
-                svg: `<svg width="36" height="36" viewBox="0 0 100 100">
-                    <path fill="#ffffff" stroke="${DARK_STROKE}" stroke-width="3.5" stroke-linejoin="round" d="M50 8 C53 8 54 14 54 22 L88 64 L88 73 L59 73 L57 64 L54 78 L46 78 L43 64 L41 73 L12 73 L12 64 L46 22 C46 14 47 8 50 8 Z"/>
-                    <rect x="48" y="78" width="4" height="7" fill="#ffffff" stroke="${DARK_STROKE}" stroke-width="1.5"/>
-                    <rect x="33" y="84" width="34" height="5" rx="2.5" fill="#ffffff" stroke="${DARK_STROKE}" stroke-width="1.5"/>
-                </svg>`
-            },
-            banderol: {
-                name: 'Бандероль',
-                glow: RED_TARGET_GLOW,
-                defaultSpeed: 520,
-                defaultAltitude: 2500,
-                svg: `<svg width="36" height="36" viewBox="0 0 100 100">
-                    <path fill="#ffffff" stroke="${DARK_STROKE}" stroke-width="3.5" stroke-linejoin="round" d="M50 8 C56 14 58 24 58 36 L58 46 L88 53 L86 62 L58 57 L58 76 L72 79 L71 86 L58 84 L56 92 L44 92 L42 84 L29 86 L28 79 L42 76 L42 57 L14 62 L12 53 L42 46 L42 36 C42 24 44 14 50 8 Z"/>
-                </svg>`
-            },
-            jet: {
-                name: 'Реактивний Шахед',
-                glow: RED_TARGET_GLOW,
-                defaultSpeed: 460,
-                defaultAltitude: 1500,
-                svg: `<svg width="36" height="36" viewBox="0 0 100 100">
-                    <path fill="#ffffff" stroke="${DARK_STROKE}" stroke-width="3.5" stroke-linejoin="round" d="M50 6 C54 6 55 15 55 25 L90 66 L90 75 L59 71 L56 86 L44 86 L41 71 L10 75 L10 66 L45 25 C45 15 46 6 50 6 Z"/>
-                </svg>`
-            },
-            iskander: {
-                name: 'Іскандер-М',
-                glow: RED_TARGET_GLOW,
-                defaultSpeed: 3600,
-                defaultAltitude: 35000,
-                svg: `<svg width="36" height="36" viewBox="0 0 100 100">
-                    <path fill="#ffffff" stroke="${DARK_STROKE}" stroke-width="4" stroke-linejoin="round" d="M47 8 L53 8 L57 26 L58 74 L68 82 L68 89 L59 89 L59 93 L41 93 L41 89 L32 89 L32 82 L42 74 L43 26 Z"/>
-                </svg>`
-            },
-            kalibr: {
-                name: 'Калібр',
-                glow: RED_TARGET_GLOW,
-                defaultSpeed: 850,
-                defaultAltitude: 120,
-                svg: `<svg width="36" height="36" viewBox="0 0 100 100">
-                    <path fill="#ffffff" stroke="${DARK_STROKE}" stroke-width="4.5" stroke-linejoin="round" d="M50 10 L57 20 L57 52 L85 60 L83 68 L57 63 L57 82 L64 85 L64 93 L36 93 L36 85 L43 82 L43 63 L17 68 L15 60 L43 52 L43 20 Z"/>
-                </svg>`
-            },
-            recon: {
-                name: 'Розвідник',
-                glow: RED_TARGET_GLOW,
-                defaultSpeed: 110,
-                defaultAltitude: 1500,
-                svg: `<svg width="36" height="36" viewBox="0 0 100 100">
-                    <path fill="#ffffff" stroke="${DARK_STROKE}" stroke-width="3.5" stroke-linejoin="round" d="M50 10 C53 10 55 17 55 26 L55 38 L94 42 L94 50 L55 48 L54 74 L68 86 L65 92 L50 81 L35 92 L32 86 L46 74 L45 48 L6 50 L6 42 L45 38 L45 26 C45 17 47 10 50 10 Z"/>
-                </svg>`
-            }
+        const statusStyles = {
+            red: { text: 'Тривога', badgeClass: 'badge-red', color: '#ef4444', fill: '#dc2626', opacity: 0.24 },
+            yellow: { text: 'Загроза', badgeClass: 'badge-yellow', color: '#eab308', fill: '#ca8a04', opacity: 0.22 },
+            green: { text: 'Відбій', badgeClass: 'badge-green', color: '#22c55e', fill: '#16a34a', opacity: 0.14 }
         };
 
-        let selectedTargetKey = null;
-        let markers = [];
-        let activeMarkerItem = null;
-        let aimClickMode = false;
-        let lastRemoteSyncAt = 0;
-
-        function clearToolSelection() {
-            selectedTargetKey = null;
-            document.querySelectorAll('.btn-geran, .btn-banderol, .btn-jet, .btn-iskander, .btn-kalibr, .btn-recon')
-                .forEach(b => b.classList.remove('selected'));
+        function appendFeed(title, desc, tone = 'red') {
+            const list = document.getElementById('feedList');
+            if (!list) return;
+            const time = new Date().toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
+            const div = document.createElement('div');
+            div.className = `feed-item ${tone === 'yellow' ? 'yellow-line' : tone === 'green' ? 'green-line' : ''}`;
+            const col = tone === 'yellow' ? '#facc15' : tone === 'green' ? '#4ade80' : '#f87171';
+            div.innerHTML = `<div class="feed-time">${time}</div><div class="feed-title" style="color:${col};">${title}</div><div class="feed-desc">${desc}</div>`;
+            list.prepend(div);
         }
 
-        function selectTool(key, btnElement) {
-            if (firebaseConfigured && !isOperator) return;
-            if (selectedTargetKey === key) {
-                clearToolSelection();
-                return;
+        function applyRegionVisuals() {
+            const bKr = document.getElementById('badgeKr');
+            const bDn = document.getElementById('badgeDnipro');
+            const sKr = statusStyles[krStatus] || statusStyles.green;
+            const sDn = statusStyles[dniproStatus] || statusStyles.green;
+
+            if (bKr) {
+                bKr.textContent = sKr.text;
+                bKr.className = `badge ${sKr.badgeClass}${isOperator ? ' clickable' : ''}`;
             }
-            selectedTargetKey = key;
+            if (bDn) {
+                bDn.textContent = sDn.text;
+                bDn.className = `badge ${sDn.badgeClass}${isOperator ? ' clickable' : ''}`;
+            }
+            krZone.setStyle({ color: sKr.color, fillColor: sKr.fill, fillOpacity: sKr.opacity });
+            dniproZone.setStyle({ color: sDn.color, fillColor: sDn.fill, fillOpacity: sDn.opacity });
+
+            if (db) {
+                db.ref('status').set({ kr: krStatus, dnipro: dniproStatus });
+            }
+        }
+
+        function setKrStatus(st) {
+            if (!isOperator) return;
+            krStatus = st;
+            applyRegionVisuals();
+            const label = statusStyles[st]?.text || st;
+            appendFeed(`${label} — Криворізький р-н`, 'Статус оновлено', st);
+            speakAlarmMessage(`${label}. Криворізький район.`);
+        }
+
+        function setDniproStatus(st) {
+            if (!isOperator) return;
+            dniproStatus = st;
+            applyRegionVisuals();
+            const label = statusStyles[st]?.text || st;
+            appendFeed(`${label} — Дніпропетровський р-н`, 'Статус оновлено', st);
+            speakAlarmMessage(`${label}. Дніпропетровський район.`);
+        }
+
+        const order = ['red', 'yellow', 'green'];
+        function changeKrStatus() {
+            if (!isOperator) return;
+            setKrStatus(order[(order.indexOf(krStatus) + 1) % order.length]);
+        }
+        function changeDniproStatus() {
+            if (!isOperator) return;
+            setDniproStatus(order[(order.indexOf(dniproStatus) + 1) % order.length]);
+        }
+
+        function selectTool(key, btnEl) {
+            if (!isOperator || !targetConfigs[key]) return;
+            selectedToolKey = key;
             aimClickMode = false;
             syncAimClickUI();
-            document.querySelectorAll('.btn-tool').forEach(b => b.classList.remove('selected'));
-            btnElement.classList.add('selected');
-            const target = targetsData[key];
-            if (target) {
-                document.getElementById('speedInput').value = target.defaultSpeed;
-                document.getElementById('altitudeInput').value = target.defaultAltitude;
-            }
+            document.querySelectorAll('.btn-geran, .btn-banderol, .btn-jet, .btn-iskander, .btn-kalibr, .btn-recon').forEach(b => b.classList.remove('selected'));
+            if (btnEl) btnEl.classList.add('selected');
+            const cfg = targetConfigs[key];
+            document.getElementById('speedInput').value = cfg.defaultSpeed;
+            document.getElementById('altitudeInput').value = cfg.defaultAltitude;
         }
 
-        function normalizeAngle(deg) {
-            let angle = Number(deg) || 0;
-            while (angle > 180) angle -= 360;
-            while (angle < -180) angle += 360;
-            return Math.round(angle);
+        function buildMarkerHtml(item) {
+            const cnt = sanitizeCount(item.count);
+            const badgeHtml = cnt > 1 ? `<span class="group-count-badge">${cnt}</span>` : '';
+            return `<div class="marker-slot"><div class="target-icon-wrap">${item.target.svg}</div>${badgeHtml}</div>`;
         }
 
-        function computeCourseTip(lat, lng, angleDeg) {
-            const vectorMeters = 26000;
-            const earthRadiusMeters = 6378137;
-            const bearingRad = (Number(angleDeg) || 0) * Math.PI / 180;
-            const dLat = (vectorMeters * Math.cos(bearingRad)) / earthRadiusMeters;
-            const cosLat = Math.max(0.1, Math.cos(lat * Math.PI / 180));
-            const dLng = (vectorMeters * Math.sin(bearingRad)) / (earthRadiusMeters * cosLat);
-            return [
-                lat + (dLat * 180 / Math.PI),
-                lng + (dLng * 180 / Math.PI)
-            ];
-        }
+        function updateMarkerPopup(item) {
+            const latlng = item.marker.getLatLng();
+            const cnt = sanitizeCount(item.count);
+            const title = formatTargetTitle(item.target.name, cnt);
+            const etaHours = item.speed > 0 ? (L.latLng(47.9105, 33.3918).distanceTo(latlng) / 1000) / item.speed : null;
+            const etaText = etaHours !== null && etaHours < 24
+                ? (etaHours < 1 ? `${Math.max(1, Math.round(etaHours * 60))} хв` : `${etaHours.toFixed(1)} год`)
+                : '—';
 
-        function appendTrailPoint(item, lat, lng) {
-            if (!item) return;
-            if (!Array.isArray(item.trailPoints)) item.trailPoints = [];
-            const last = item.trailPoints[item.trailPoints.length - 1];
-            if (!last || distanceKm(last[0], last[1], lat, lng) >= 0.45) {
-                item.trailPoints.push([lat, lng]);
-                if (item.trailPoints.length > 250) item.trailPoints.shift();
-            }
-        }
-
-        function updateTrailLine(item) {
-            if (!item || !item.marker) return;
-            const pos = item.marker.getLatLng();
-            const pts = Array.isArray(item.trailPoints) ? [...item.trailPoints, [pos.lat, pos.lng]] : [[pos.lat, pos.lng]];
-            if (pts.length < 2) {
-                if (item.trailLine) item.trailLine.setLatLngs([]);
-                return;
-            }
-            if (!item.trailLine) {
-                item.trailLine = L.polyline(pts, {
-                    pane: 'trailLinePane',
-                    color: '#f87171',
-                    weight: 2.2,
-                    opacity: 0.85,
-                    dashArray: '6, 6',
-                    interactive: false
-                }).addTo(map);
-            } else {
-                item.trailLine.setLatLngs(pts);
-            }
-        }
-
-        function updateCourseLine(item) {
-            if (!item || !item.marker) return;
-            const pos = item.marker.getLatLng();
-            const hasDest = Number.isFinite(item.destLat) && Number.isFinite(item.destLng);
-            const tip = hasDest ? [item.destLat, item.destLng] : computeCourseTip(pos.lat, pos.lng, item.angle);
-            const isSelected = activeMarkerItem === item && isOperator;
-
-            if (!item.courseShadowLine) {
-                item.courseShadowLine = L.polyline([[pos.lat, pos.lng], tip], {
-                    pane: 'courseLinePane',
-                    color: '#0f172a',
-                    weight: isSelected ? 6 : 5,
-                    opacity: 0.78,
-                    interactive: false
-                }).addTo(map);
-            } else {
-                item.courseShadowLine.setLatLngs([[pos.lat, pos.lng], tip]);
-                item.courseShadowLine.setStyle({
-                    weight: isSelected ? 6 : 5,
-                    opacity: 0.78
-                });
-            }
-
-            if (!item.courseLine) {
-                item.courseLine = L.polyline([[pos.lat, pos.lng], tip], {
-                    pane: 'courseLinePane',
-                    color: '#ffffff',
-                    weight: isSelected ? 3.5 : 2.8,
-                    opacity: 0.98,
-                    interactive: false
-                }).addTo(map);
-            } else {
-                item.courseLine.setLatLngs([[pos.lat, pos.lng], tip]);
-                item.courseLine.setStyle({
-                    color: '#ffffff',
-                    weight: isSelected ? 3.5 : 2.8,
-                    opacity: 0.98
-                });
-            }
-
-            if (hasDest) {
-                if (!item.destMarker) {
-                    item.destMarker = L.circleMarker([item.destLat, item.destLng], {
-                        pane: 'courseLinePane',
-                        radius: 5,
-                        color: '#0f172a',
-                        weight: 2,
-                        fillColor: '#ffffff',
-                        fillOpacity: 1,
-                        interactive: false
-                    }).addTo(map);
-                } else {
-                    item.destMarker.setLatLng([item.destLat, item.destLng]);
-                }
-            } else if (item.destMarker) {
-                map.removeLayer(item.destMarker);
-                item.destMarker = null;
-            }
-        }
-
-        function buildMarkerPopupHtml(itemObj) {
-            const pos = itemObj.marker.getLatLng();
-            const loc = resolveLocationName(pos);
-            const titleWithCount = formatTargetTitle(itemObj.target.name, itemObj.count);
-            const courseLabel = resolveCourseTargetName(pos.lat, pos.lng, itemObj.angle, itemObj.destLat, itemObj.destLng);
-            const etaSummary = getDestinationEtaSummary(pos.lat, pos.lng, itemObj.speed, itemObj.destLat, itemObj.destLng);
-            const etaRow = etaSummary ? `
-                <div class="target-card-row">
-                    <span class="target-card-label"><i class="fa-solid fa-clock" style="color:#dc2626;width:14px;"></i> До цілі:</span>
-                    <span class="target-card-val eta">${etaSummary}</span>
-                </div>` : '';
-            return `
+            item.marker.bindPopup(`
                 <div class="target-card">
                     <div class="target-card-header">
-                        <div class="target-card-name">${titleWithCount}</div>
-                        <div class="target-card-loc"><i class="fa-solid fa-location-dot" style="color:#0f172a;"></i> ${loc}</div>
+                        <div class="target-card-name">${title}</div>
+                        <div class="target-card-loc"><i class="fa-solid fa-location-crosshairs"></i> ${latlng.lat.toFixed(3)}, ${latlng.lng.toFixed(3)}</div>
                     </div>
-                    <div class="target-card-row">
-                        <span class="target-card-label"><i class="fa-solid fa-compass" style="color:#0f172a;width:14px;"></i> Курс:</span>
-                        <span class="target-card-val">${courseLabel} (${itemObj.angle}°)</span>
-                    </div>
-                    ${etaRow}
-                    <div class="target-card-row">
-                        <span class="target-card-label"><i class="fa-solid fa-arrows-up-down" style="color:#0f172a;width:14px;"></i> Висота:</span>
-                        <span class="target-card-val">${itemObj.altitude} м</span>
-                    </div>
-                    <div class="target-card-row">
-                        <span class="target-card-label"><i class="fa-solid fa-gauge-high" style="color:#0f172a;width:14px;"></i> Швидкість:</span>
-                        <span class="target-card-val">${itemObj.speed} км/год</span>
-                    </div>
-                    <div class="target-card-footer">
-                        <span><i class="fa-regular fa-eye"></i> Фіксація</span>
-                        <span>${itemObj.timeStr}</span>
-                    </div>
+                    <div class="target-card-row"><span class="target-card-label">Швидкість:</span><span class="target-card-val">${item.speed} км/год</span></div>
+                    <div class="target-card-row"><span class="target-card-label">Висота:</span><span class="target-card-val">${item.altitude} м</span></div>
+                    <div class="target-card-row"><span class="target-card-label">До КР:</span><span class="target-card-val eta">${etaText}</span></div>
+                    <div class="target-card-footer"><span>Курс: ${item.angle || 0}°</span><span>${item.autoFly ? 'Автополёт' : 'Ручний'}</span></div>
                 </div>
-            `;
+            `);
         }
 
-        function applyMarkerTransform(item) {
-            if (!item) return;
-            updateCourseLine(item);
-            updateTrailLine(item);
-            if (!item.marker._icon) return;
-            const iconEl = item.marker._icon.querySelector('.target-icon-wrap');
-            if (!iconEl) return;
-            const isSelected = activeMarkerItem === item && isOperator;
-            iconEl.style.transform = `rotate(${item.angle}deg)`;
-            iconEl.style.filter = isSelected ? '' : item.target.glow;
-            iconEl.classList.toggle('active-marker', isSelected);
-            iconEl.classList.toggle('editable', isOperator);
-
-            const badgeEl = item.marker._icon.querySelector('.group-count-badge');
-            const c = sanitizeCount(item.count);
-            if (c > 1) {
-                if (badgeEl) {
-                    badgeEl.textContent = `${c}x`;
-                } else {
-                    const slotEl = item.marker._icon.querySelector('.marker-slot');
-                    if (slotEl) {
-                        const span = document.createElement('span');
-                        span.className = 'group-count-badge';
-                        span.textContent = `${c}x`;
-                        slotEl.appendChild(span);
-                    }
-                }
-            } else if (badgeEl) {
-                badgeEl.remove();
-            }
-        }
-
-        function syncRotationUI(angle) {
-            const val = normalizeAngle(angle);
-            document.getElementById('angleSlider').value = val;
-            document.getElementById('angleLabel').textContent = `${val > 0 ? '+' : ''}${val}°`;
-        }
-
-        function syncAutoFlyUI() {
-            const btn = document.getElementById('btnAutoFly');
-            if (!btn) return;
-            const enabled = Boolean(activeMarkerItem && activeMarkerItem.autoFly);
-            btn.classList.toggle('active', enabled);
-            btn.disabled = !activeMarkerItem || !isOperator;
-            btn.innerHTML = enabled
-                ? '<i class="fa-solid fa-paper-plane"></i> Автополёт: увімк'
-                : '<i class="fa-solid fa-paper-plane"></i> Автополёт: вимк';
-        }
-
-        function syncAimClickUI() {
-            const btn = document.getElementById('btnAimClick');
-            const mapEl = document.getElementById('map');
-            const active = Boolean(aimClickMode && activeMarkerItem && isOperator);
-            if (btn) {
-                btn.classList.toggle('active', active);
-                btn.disabled = !activeMarkerItem || !isOperator;
-                btn.innerHTML = active
-                    ? '<i class="fa-solid fa-crosshairs"></i> Курс за кліком: увімк'
-                    : '<i class="fa-solid fa-crosshairs"></i> Курс за кліком: вимк';
-            }
-            if (mapEl) {
-                mapEl.classList.toggle('aim-mode', active);
-            }
-        }
-
-        function syncDeleteSelectedUI() {
-            const canAct = Boolean(activeMarkerItem && isOperator);
-            const btnDel = document.getElementById('btnDeleteSelected');
-            const btnLost = document.getElementById('btnLostSelected');
-            const btnAirDef = document.getElementById('btnAirDefSelected');
-            if (btnDel) btnDel.disabled = !canAct;
-            if (btnLost) btnLost.disabled = !canAct;
-            if (btnAirDef) btnAirDef.disabled = !canAct;
-        }
-
-        function toggleAimClickMode() {
-            if (firebaseConfigured && !isOperator) return;
-            if (!activeMarkerItem) return;
-            aimClickMode = !aimClickMode;
-            if (aimClickMode) clearToolSelection();
-            syncAimClickUI();
-        }
-
-        function selectMarkerItem(item, enableAim = false) {
-            if (activeMarkerItem && activeMarkerItem !== item) {
-                const prev = activeMarkerItem;
-                activeMarkerItem = null;
-                applyMarkerTransform(prev);
-            }
-            activeMarkerItem = item;
-            aimClickMode = Boolean(item && enableAim && isOperator);
-            applyMarkerTransform(item);
-            syncRotationUI(item ? item.angle : 0);
-            syncAutoFlyUI();
-            syncAimClickUI();
-            syncDeleteSelectedUI();
-            if (item && isOperator) {
+        function selectTargetMarker(id) {
+            selectedTargetKey = id;
+            const item = markers.get(id);
+            if (item) {
                 document.getElementById('countInput').value = sanitizeCount(item.count);
                 document.getElementById('speedInput').value = item.speed;
                 document.getElementById('altitudeInput').value = item.altitude;
+                document.getElementById('angleSlider').value = item.angle || 0;
+                document.getElementById('angleLabel').textContent = `${item.angle || 0}°`;
             }
-        }
-
-        function removeMarkerLayers(m) {
-            if (m.trailLine) map.removeLayer(m.trailLine);
-            if (m.courseLine) map.removeLayer(m.courseLine);
-            if (m.courseShadowLine) map.removeLayer(m.courseShadowLine);
-            if (m.destMarker) map.removeLayer(m.destMarker);
-            if (m.marker) map.removeLayer(m.marker);
-        }
-
-        function removeMarkerById(id, fromRemote = false, feedEntry = null) {
-            if (!fromRemote && firebaseConfigured && !isOperator) return;
-            const idx = markers.findIndex(m => m.id === id);
-            if (idx === -1) return;
-            const item = markers[idx];
-            const pos = item.marker.getLatLng();
-            const loc = resolveLocationName(pos);
-            const titleWithCount = formatTargetTitle(item.target.name, item.count);
-            item.autoFly = false;
-            removeMarkerLayers(item);
-            markers.splice(idx, 1);
-            updateAirCounterUI();
-
-            if (activeMarkerItem === item) {
-                activeMarkerItem = null;
-                aimClickMode = false;
-                syncRotationUI(0);
-                syncAutoFlyUI();
-                syncAimClickUI();
-                syncDeleteSelectedUI();
-            }
-
-            if (!fromRemote) {
-                if (firebaseConfigured && db) {
-                    db.ref(`monitoring/markers/${id}`).remove();
-                }
-                const entryToSave = feedEntry || {
-                    timeStr: nowTimeStr(),
-                    title: `${titleWithCount} — знято з супроводу`,
-                    desc: `Ціль видалено в р-ні ${loc}`,
-                    feedClass: 'green-line',
-                    titleColor: '#4ade80'
-                };
-                saveFeedEntry(entryToSave);
-            }
-        }
-
-        function deleteMarkerById(id, fromRemote = false) {
-            removeMarkerById(id, fromRemote, null);
-        }
-
-        function deleteSelectedMarker() {
-            if (!activeMarkerItem || !isOperator) return;
-            deleteMarkerById(activeMarkerItem.id, false);
-        }
-
-        function markSelectedLost() {
-            if (!activeMarkerItem || !isOperator) return;
-            const pos = activeMarkerItem.marker.getLatLng();
-            const loc = resolveLocationName(pos);
-            const titleWithCount = formatTargetTitle(activeMarkerItem.target.name, activeMarkerItem.count);
-            removeMarkerById(activeMarkerItem.id, false, {
-                timeStr: nowTimeStr(),
-                title: `${titleWithCount} — локаційно втрачено`,
-                desc: `Втрачено в р-ні ${loc}`,
-                feedClass: 'yellow-line',
-                titleColor: '#facc15'
+            markers.forEach(m => {
+                applyMarkerTransform(m);
+                updateCourseLine(m);
             });
-        }
-
-        function markSelectedAirDef() {
-            if (!activeMarkerItem || !isOperator) return;
-            const pos = activeMarkerItem.marker.getLatLng();
-            const loc = resolveLocationName(pos);
-            const titleWithCount = formatTargetTitle(activeMarkerItem.target.name, activeMarkerItem.count);
-            removeMarkerById(activeMarkerItem.id, false, {
-                timeStr: nowTimeStr(),
-                title: `${titleWithCount} — збито ППО`,
-                desc: `Збито в р-ні ${loc}`,
-                feedClass: 'green-line',
-                titleColor: '#4ade80'
-            });
-        }
-
-        function syncMarkersToFirebase() {
-            if (!firebaseConfigured || !db || !isOperator) return;
-            const payload = {};
-            markers.forEach(item => {
-                const latlng = item.marker.getLatLng();
-                payload[item.id] = {
-                    targetKey: item.targetKey,
-                    count: sanitizeCount(item.count),
-                    lat: latlng.lat,
-                    lng: latlng.lng,
-                    angle: item.angle,
-                    speed: item.speed,
-                    altitude: item.altitude,
-                    autoFly: Boolean(item.autoFly),
-                    destLat: Number.isFinite(item.destLat) ? item.destLat : null,
-                    destLng: Number.isFinite(item.destLng) ? item.destLng : null,
-                    trailPoints: Array.isArray(item.trailPoints) ? item.trailPoints.slice(-80).map(p => [p[0], p[1]]) : [[latlng.lat, latlng.lng]],
-                    timeStr: item.timeStr
-                };
-            });
-            lastRemoteSyncAt = Date.now();
-            db.ref('monitoring/markers').set(payload);
-        }
-
-        function toggleAutoFlySelected() {
-            if (firebaseConfigured && !isOperator) return;
-            if (!activeMarkerItem) return;
-            activeMarkerItem.autoFly = !activeMarkerItem.autoFly;
-            lastAutoFlyFrameAt = performance.now();
             syncAutoFlyUI();
-            syncMarkersToFirebase();
+            syncDeleteSelectedUI();
         }
 
-        function applyParamsToSelected(logToFeed = false) {
-            if (firebaseConfigured && !isOperator) return;
-            if (!activeMarkerItem) return;
-            const countVal = sanitizeCount(document.getElementById('countInput').value);
-            const speedVal = Number(document.getElementById('speedInput').value);
-            const altVal = Number(document.getElementById('altitudeInput').value);
-            activeMarkerItem.count = countVal;
-            document.getElementById('countInput').value = countVal;
-            activeMarkerItem.speed = Number.isFinite(speedVal) && speedVal >= 0 ? Math.round(speedVal) : 0;
-            activeMarkerItem.altitude = Number.isFinite(altVal) && altVal >= 0 ? Math.round(altVal) : 0;
-            applyMarkerTransform(activeMarkerItem);
-            updateAirCounterUI();
-            activeMarkerItem.marker.setPopupContent(buildMarkerPopupHtml(activeMarkerItem));
-            activeMarkerItem.marker.openPopup();
-            syncMarkersToFirebase();
+        function spawnTargetAt(latlng, toolKey, opts = {}) {
+            const cfg = targetConfigs[toolKey] || targetConfigs.geran;
+            const id = opts.id || ('t_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
+            const count = sanitizeCount(opts.count ?? document.getElementById('countInput').value);
+            const speed = Math.max(0, Number(opts.speed ?? document.getElementById('speedInput').value) || cfg.defaultSpeed);
+            const altitude = Math.max(0, Number(opts.altitude ?? document.getElementById('altitudeInput').value) || cfg.defaultAltitude);
+            const angle = Number(opts.angle ?? document.getElementById('angleSlider').value) || 0;
 
-            if (logToFeed) {
-                const pos = activeMarkerItem.marker.getLatLng();
-                const loc = resolveLocationName(pos);
-                const titleWithCount = formatTargetTitle(activeMarkerItem.target.name, activeMarkerItem.count);
-                const courseLabel = resolveCourseTargetName(pos.lat, pos.lng, activeMarkerItem.angle, activeMarkerItem.destLat, activeMarkerItem.destLng);
-                const etaSummary = getDestinationEtaSummary(pos.lat, pos.lng, activeMarkerItem.speed, activeMarkerItem.destLat, activeMarkerItem.destLng);
-                const etaPart = etaSummary ? ` • До цілі: ${etaSummary}` : '';
-                saveFeedEntry({
-                    timeStr: nowTimeStr(),
-                    title: `${titleWithCount} — ${loc}`,
-                    desc: `Курс ${courseLabel} (${activeMarkerItem.angle}°)${etaPart} • Висота: ${activeMarkerItem.altitude} м • Швидкість: ${activeMarkerItem.speed} км/год`,
-                    feedClass: 'yellow-line',
-                    titleColor: '#facc15'
-                });
-            }
-        }
-
-        let lastLoggedCourseKey = '';
-
-        function logCourseIfChanged(item) {
-            if (!item || !isOperator) return;
-            const pos = item.marker.getLatLng();
-            const loc = resolveLocationName(pos);
-            const titleWithCount = formatTargetTitle(item.target.name, item.count);
-            const courseLabel = resolveCourseTargetName(pos.lat, pos.lng, item.angle, item.destLat, item.destLng);
-            const etaSummary = getDestinationEtaSummary(pos.lat, pos.lng, item.speed, item.destLat, item.destLng);
-            const key = `${item.id}:${courseLabel}:${etaSummary || ''}:${sanitizeCount(item.count)}`;
-            if (key === lastLoggedCourseKey) return;
-            lastLoggedCourseKey = key;
-            const etaPart = etaSummary ? ` • Час до точки: ${etaSummary}` : '';
-            saveFeedEntry({
-                timeStr: nowTimeStr(),
-                title: `${titleWithCount} — курс ${courseLabel}`,
-                desc: `Район: ${loc}${etaPart} • Кут: ${item.angle}° • Швидкість: ${item.speed} км/год`,
-                feedClass: 'yellow-line',
-                titleColor: '#facc15'
-            });
-        }
-
-        function setSelectedRotation(newAngle, fromRemote = false) {
-            if (!fromRemote && firebaseConfigured && !isOperator) return;
-            const normalized = normalizeAngle(newAngle);
-            syncRotationUI(normalized);
-            if (!activeMarkerItem) return;
-            activeMarkerItem.angle = normalized;
-            activeMarkerItem.destLat = null;
-            activeMarkerItem.destLng = null;
-            applyMarkerTransform(activeMarkerItem);
-            activeMarkerItem.marker.setPopupContent(buildMarkerPopupHtml(activeMarkerItem));
-            if (!fromRemote) syncMarkersToFirebase();
-        }
-
-        function commitRotationChange() {
-            if (!activeMarkerItem || !isOperator) return;
-            syncMarkersToFirebase();
-            logCourseIfChanged(activeMarkerItem);
-        }
-
-        function stepRotation(delta) {
-            if (firebaseConfigured && !isOperator) return;
-            const current = activeMarkerItem ? activeMarkerItem.angle : Number(document.getElementById('angleSlider').value);
-            setSelectedRotation(current + delta);
-            if (activeMarkerItem) logCourseIfChanged(activeMarkerItem);
-        }
-
-        function directMarkerToLatLng(item, destLatLng) {
-            if (!item || !destLatLng) return;
-            const pos = item.marker.getLatLng();
-            const distKm = distanceKm(pos.lat, pos.lng, destLatLng.lat, destLatLng.lng);
-            if (distKm < 0.2) return;
-
-            appendTrailPoint(item, pos.lat, pos.lng);
-            const newAngle = normalizeAngle(bearingDeg(pos.lat, pos.lng, destLatLng.lat, destLatLng.lng));
-            item.angle = newAngle;
-            item.destLat = destLatLng.lat;
-            item.destLng = destLatLng.lng;
-            item.autoFly = true;
-            lastAutoFlyFrameAt = performance.now();
-
-            syncRotationUI(newAngle);
-            syncAutoFlyUI();
-            applyMarkerTransform(item);
-            item.marker.setPopupContent(buildMarkerPopupHtml(item));
-            item.marker.openPopup();
-            syncMarkersToFirebase();
-            logCourseIfChanged(item);
-        }
-
-        function moveLatLngByCourse(lat, lng, speedKmh, angleDeg, dtSeconds) {
-            const distanceMeters = (Math.max(0, Number(speedKmh) || 0) * 1000 / 3600) * dtSeconds;
-            if (distanceMeters <= 0) return { lat, lng };
-            const earthRadiusMeters = 6378137;
-            const bearingRad = (Number(angleDeg) || 0) * Math.PI / 180;
-            const dLat = (distanceMeters * Math.cos(bearingRad)) / earthRadiusMeters;
-            const cosLat = Math.max(0.1, Math.cos(lat * Math.PI / 180));
-            const dLng = (distanceMeters * Math.sin(bearingRad)) / (earthRadiusMeters * cosLat);
-            return {
-                lat: lat + (dLat * 180 / Math.PI),
-                lng: lng + (dLng * 180 / Math.PI)
+            const item = {
+                id,
+                toolKey,
+                target: cfg,
+                count,
+                speed,
+                altitude,
+                angle,
+                autoFly: false,
+                trail: [[latlng.lat, latlng.lng]],
+                trailLine: null,
+                courseLine: null,
+                marker: null
             };
-        }
 
-        const FIREBASE_SYNC_INTERVAL_MS = 1600;
-        let lastAutoFlyFrameAt = performance.now();
-        let lastPopupRefreshAt = 0;
-
-        function stepAutoFlyAnimation(nowPerf) {
-            const dtSec = Math.min(0.5, Math.max(0, (nowPerf - lastAutoFlyFrameAt) / 1000));
-            lastAutoFlyFrameAt = nowPerf;
-
-            if (dtSec > 0 && markers.length > 0) {
-                let anyMoved = false;
-                const refreshPopup = (nowPerf - lastPopupRefreshAt) >= 750;
-                if (refreshPopup) lastPopupRefreshAt = nowPerf;
-
-                markers.forEach(item => {
-                    if (!item.autoFly || !item.marker) return;
-                    if (item.marker._dragging && item.marker._dragging._draggable && item.marker._dragging._draggable._moving) return;
-                    const pos = item.marker.getLatLng();
-                    appendTrailPoint(item, pos.lat, pos.lng);
-
-                    if (Number.isFinite(item.destLat) && Number.isFinite(item.destLng)) {
-                        const remKm = distanceKm(pos.lat, pos.lng, item.destLat, item.destLng);
-                        const stepKm = (Math.max(0, Number(item.speed) || 0) / 3600) * dtSec;
-                        if (remKm <= Math.max(0.25, stepKm * 1.1)) {
-                            item.marker.setLatLng([item.destLat, item.destLng]);
-                            appendTrailPoint(item, item.destLat, item.destLng);
-                            item.destLat = null;
-                            item.destLng = null;
-                            item.autoFly = false;
-                            applyMarkerTransform(item);
-                            if (activeMarkerItem === item) syncAutoFlyUI();
-                            if (item.marker.isPopupOpen()) {
-                                item.marker.setPopupContent(buildMarkerPopupHtml(item));
-                            }
-                            anyMoved = true;
-                            return;
-                        }
-                        item.angle = normalizeAngle(bearingDeg(pos.lat, pos.lng, item.destLat, item.destLng));
-                        if (activeMarkerItem === item) syncRotationUI(item.angle);
-                    }
-
-                    const nextPos = moveLatLngByCourse(pos.lat, pos.lng, item.speed, item.angle, dtSec);
-                    if (nextPos.lat !== pos.lat || nextPos.lng !== pos.lng) {
-                        item.marker.setLatLng([nextPos.lat, nextPos.lng]);
-                        appendTrailPoint(item, nextPos.lat, nextPos.lng);
-                        applyMarkerTransform(item);
-                        if (refreshPopup && item.marker.isPopupOpen()) {
-                            item.marker.setPopupContent(buildMarkerPopupHtml(item));
-                        }
-                        anyMoved = true;
-                    }
-                });
-
-                const nowWall = Date.now();
-                if (anyMoved && isOperator && firebaseConfigured && db && (nowWall - lastRemoteSyncAt >= FIREBASE_SYNC_INTERVAL_MS)) {
-                    syncMarkersToFirebase();
-                }
-            }
-
-            requestAnimationFrame(stepAutoFlyAnimation);
-        }
-
-        requestAnimationFrame(stepAutoFlyAnimation);
-
-        function parseTrailPoints(rawTrail, fallbackLat, fallbackLng) {
-            if (Array.isArray(rawTrail) && rawTrail.length > 0) {
-                return rawTrail
-                    .filter(p => Array.isArray(p) && p.length >= 2 && Number.isFinite(Number(p[0])) && Number.isFinite(Number(p[1])))
-                    .map(p => [Number(p[0]), Number(p[1])]);
-            }
-            return [[fallbackLat, fallbackLng]];
-        }
-
-        function createOrUpdateMarkerFromData(id, data, shouldSelect = false) {
-            const target = targetsData[data.targetKey] || targetsData.geran;
-            const latlng = L.latLng(data.lat, data.lng);
-            const count = sanitizeCount(data.count);
-            const angle = normalizeAngle(data.angle || 0);
-            const speed = Number(data.speed) || target.defaultSpeed;
-            const altitude = Number(data.altitude) || target.defaultAltitude;
-            const autoFly = Boolean(data.autoFly);
-            const destLat = Number.isFinite(data.destLat) ? data.destLat : null;
-            const destLng = Number.isFinite(data.destLng) ? data.destLng : null;
-            const timeStr = data.timeStr || nowTimeStr();
-            const parsedTrail = parseTrailPoints(data.trailPoints, latlng.lat, latlng.lng);
-
-            let existing = markers.find(m => m.id === id);
-            if (existing) {
-                existing.target = target;
-                existing.targetKey = data.targetKey;
-                existing.count = count;
-                existing.angle = angle;
-                existing.speed = speed;
-                existing.altitude = altitude;
-                existing.autoFly = autoFly;
-                existing.destLat = destLat;
-                existing.destLng = destLng;
-                existing.timeStr = timeStr;
-                if (!existing.autoFly || !isOperator) {
-                    existing.marker.setLatLng(latlng);
-                    existing.trailPoints = parsedTrail;
-                }
-                existing.marker.setPopupContent(buildMarkerPopupHtml(existing));
-                applyMarkerTransform(existing);
-                updateAirCounterUI();
-                if (activeMarkerItem === existing) syncAutoFlyUI();
-                return existing;
-            }
-
-            const badgeHtml = count > 1 ? `<span class="group-count-badge">${count}x</span>` : '';
-            const customIcon = L.divIcon({
-                html: `<div class="marker-slot"><div class="target-icon-wrap ${isOperator ? 'editable' : ''}" style="filter: ${target.glow}; transform: rotate(${angle}deg);">${target.svg}</div>${badgeHtml}</div>`,
+            const icon = L.divIcon({
                 className: 'custom-marker',
+                html: buildMarkerHtml(item),
                 iconSize: [56, 44],
                 iconAnchor: [28, 22]
             });
 
-            const marker = L.marker(latlng, { icon: customIcon, draggable: isOperator }).addTo(map);
-            const itemObj = {
-                id,
-                targetKey: data.targetKey || 'geran',
-                count,
-                marker,
-                target,
-                angle,
-                speed,
-                altitude,
-                autoFly,
-                destLat,
-                destLng,
-                timeStr,
-                trailPoints: parsedTrail,
-                trailLine: null,
-                courseLine: null,
-                courseShadowLine: null,
-                destMarker: null
-            };
-            markers.push(itemObj);
-            applyMarkerTransform(itemObj);
+            const marker = L.marker(latlng, {
+                pane: 'targetsPane',
+                icon,
+                draggable: isOperator
+            }).addTo(map);
+
+            item.marker = marker;
+            updateMarkerPopup(item);
+
+            marker.on('click', () => selectTargetMarker(id));
+            marker.on('drag', () => {
+                updateCourseLine(item);
+                updateMarkerPopup(item);
+            });
+            marker.on('dragend', () => {
+                const p = marker.getLatLng();
+                item.trail.push([p.lat, p.lng]);
+                updateTrailLine(item);
+                updateCourseLine(item);
+                updateMarkerPopup(item);
+            });
+
+            markers.set(id, item);
+            selectTargetMarker(id);
             updateAirCounterUI();
-
-            marker.bindPopup(buildMarkerPopupHtml(itemObj));
-
-            marker.on('click', function(ev) {
-                L.DomEvent.stopPropagation(ev);
-                if (isOperator) {
-                    clearToolSelection();
-                    selectMarkerItem(itemObj, true);
-                }
-                marker.setPopupContent(buildMarkerPopupHtml(itemObj));
-                marker.openPopup();
-            });
-
-            marker.on('contextmenu', function(ev) {
-                L.DomEvent.stopPropagation(ev);
-                if (ev.originalEvent) L.DomEvent.preventDefault(ev.originalEvent);
-                if (!isOperator) return;
-                deleteMarkerById(itemObj.id, false);
-            });
-
-            marker.on('drag', function() {
-                const cur = itemObj.marker.getLatLng();
-                appendTrailPoint(itemObj, cur.lat, cur.lng);
-                updateCourseLine(itemObj);
-                updateTrailLine(itemObj);
-            });
-
-            marker.on('dragstart', function() {
-                if (isOperator) selectMarkerItem(itemObj, false);
-            });
-
-            marker.on('dragend', function() {
-                if (!isOperator) return;
-                const pos = itemObj.marker.getLatLng();
-                appendTrailPoint(itemObj, pos.lat, pos.lng);
-                if (Number.isFinite(itemObj.destLat) && Number.isFinite(itemObj.destLng)) {
-                    itemObj.angle = normalizeAngle(bearingDeg(pos.lat, pos.lng, itemObj.destLat, itemObj.destLng));
-                    if (activeMarkerItem === itemObj) syncRotationUI(itemObj.angle);
-                }
-                applyMarkerTransform(itemObj);
-                itemObj.marker.setPopupContent(buildMarkerPopupHtml(itemObj));
-                syncMarkersToFirebase();
-                const loc = resolveLocationName(pos);
-                const titleWithCount = formatTargetTitle(itemObj.target.name, itemObj.count);
-                const courseLabel = resolveCourseTargetName(pos.lat, pos.lng, itemObj.angle, itemObj.destLat, itemObj.destLng);
-                const etaSummary = getDestinationEtaSummary(pos.lat, pos.lng, itemObj.speed, itemObj.destLat, itemObj.destLng);
-                const etaPart = etaSummary ? ` • До цілі: ${etaSummary}` : '';
-                saveFeedEntry({
-                    timeStr: nowTimeStr(),
-                    title: `${titleWithCount} — ${loc}`,
-                    desc: `Курс ${courseLabel} (${itemObj.angle}°)${etaPart} • Висота: ${itemObj.altitude} м • Швидкість: ${itemObj.speed} км/год`,
-                    feedClass: 'yellow-line',
-                    titleColor: '#facc15'
-                });
-            });
-
-            marker.on('add', function() {
-                applyMarkerTransform(itemObj);
-            });
-
-            if (shouldSelect && isOperator) {
-                selectMarkerItem(itemObj, true);
-            }
-
-            return itemObj;
+            appendFeed(`Ціль: ${formatTargetTitle(cfg.name, count)}`, `Швидкість ${speed} км/год, висота ${altitude} м`, 'red');
+            speakAlarmMessage(`Зафіксовано ціль ${cfg.name}`);
+            return item;
         }
 
-        map.on('click', function(e) {
-            if (firebaseConfigured && !isOperator) return;
-
-            if (selectedTargetKey) {
-                const target = targetsData[selectedTargetKey];
-                const countVal = sanitizeCount(document.getElementById('countInput').value);
-                document.getElementById('countInput').value = countVal;
-                const speedVal = Number(document.getElementById('speedInput').value);
-                const altVal = Number(document.getElementById('altitudeInput').value);
-                const speed = Number.isFinite(speedVal) && speedVal >= 0 ? Math.round(speedVal) : target.defaultSpeed;
-                const altitude = Number.isFinite(altVal) && altVal >= 0 ? Math.round(altVal) : target.defaultAltitude;
-                const timeStr = nowTimeStr();
-                const id = 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
-
-                const itemObj = createOrUpdateMarkerFromData(id, {
-                    targetKey: selectedTargetKey,
-                    count: countVal,
-                    lat: e.latlng.lat,
-                    lng: e.latlng.lng,
-                    angle: 0,
-                    speed,
-                    altitude,
-                    autoFly: false,
-                    destLat: null,
-                    destLng: null,
-                    trailPoints: [[e.latlng.lat, e.latlng.lng]],
-                    timeStr
-                }, true);
-
-                clearToolSelection();
-                itemObj.marker.openPopup();
-                syncMarkersToFirebase();
-
-                const locationName = resolveLocationName(e.latlng);
-                const titleWithCount = formatTargetTitle(target.name, countVal);
-                const courseLabel = resolveCourseTargetName(e.latlng.lat, e.latlng.lng, itemObj.angle);
-                saveFeedEntry({
-                    timeStr,
-                    title: `${titleWithCount} — ${locationName}`,
-                    desc: `Ціль додано в н.п. ${locationName} • Курс ${courseLabel} • Висота: ${altitude} м • Швидкість: ${speed} км/год`,
-                    feedClass: 'yellow-line',
-                    titleColor: '#facc15'
-                });
+        map.on('click', function (e) {
+            if (!isOperator) return;
+            if (aimClickMode && selectedTargetKey && markers.has(selectedTargetKey)) {
+                const item = markers.get(selectedTargetKey);
+                const cur = item.marker.getLatLng();
+                const deg = (Math.atan2(e.latlng.lng - cur.lng, e.latlng.lat - cur.lat) * 180) / Math.PI;
+                setSelectedRotation(Math.round(deg));
+                commitRotationChange();
+                aimClickMode = false;
+                syncAimClickUI();
                 return;
             }
-
-            if (aimClickMode && activeMarkerItem) {
-                directMarkerToLatLng(activeMarkerItem, e.latlng);
-                return;
-            }
-
-            selectMarkerItem(null, false);
+            spawnTargetAt(e.latlng, selectedToolKey);
         });
 
-        function clearMarkers(fromRemote = false) {
-            if (!fromRemote && firebaseConfigured && !isOperator) return;
-            markers.forEach(m => {
-                m.autoFly = false;
-                removeMarkerLayers(m);
-            });
-            markers = [];
-            activeMarkerItem = null;
-            aimClickMode = false;
-            lastLoggedCourseKey = '';
+        function applyParamsToSelected() {
+            if (!isOperator || !selectedTargetKey || !markers.has(selectedTargetKey)) return;
+            const item = markers.get(selectedTargetKey);
+            item.count = sanitizeCount(document.getElementById('countInput').value);
+            item.speed = Math.max(0, Number(document.getElementById('speedInput').value) || 0);
+            item.altitude = Math.max(0, Number(document.getElementById('altitudeInput').value) || 0);
+            item.marker.setIcon(L.divIcon({
+                className: 'custom-marker',
+                html: buildMarkerHtml(item),
+                iconSize: [56, 44],
+                iconAnchor: [28, 22]
+            }));
+            applyMarkerTransform(item);
+            updateMarkerPopup(item);
             updateAirCounterUI();
-            syncRotationUI(0);
-            syncAutoFlyUI();
-            syncAimClickUI();
-            syncDeleteSelectedUI();
-            if (!fromRemote && firebaseConfigured && db) {
-                db.ref('monitoring/markers').remove();
+        }
+
+        function setSelectedRotation(deg) {
+            const val = Math.max(-180, Math.min(180, Number(deg) || 0));
+            document.getElementById('angleSlider').value = val;
+            document.getElementById('angleLabel').textContent = `${val}°`;
+            if (!selectedTargetKey || !markers.has(selectedTargetKey)) return;
+            const item = markers.get(selectedTargetKey);
+            item.angle = val;
+            applyMarkerTransform(item);
+            updateCourseLine(item);
+            updateMarkerPopup(item);
+        }
+
+        function stepRotation(delta) {
+            const cur = Number(document.getElementById('angleSlider').value) || 0;
+            let nxt = cur + delta;
+            if (nxt > 180) nxt -= 360;
+            if (nxt < -180) nxt += 360;
+            setSelectedRotation(nxt);
+        }
+
+        function commitRotationChange() {
+            if (selectedTargetKey && markers.has(selectedTargetKey)) {
+                updateCourseLine(markers.get(selectedTargetKey));
             }
         }
 
-        function unpackStatusPayload(raw) {
-            if (!raw) return { value: null, alertId: null };
-            if (typeof raw === 'string') return { value: raw, alertId: null };
-            if (typeof raw === 'object') return { value: raw.value || null, alertId: raw.alertId || null };
-            return { value: null, alertId: null };
+        function toggleAimClickMode() {
+            if (!isOperator || !selectedTargetKey || !markers.has(selectedTargetKey)) return;
+            aimClickMode = !aimClickMode;
+            syncAimClickUI();
         }
 
-        let lastKrAlertId = null;
-        let lastDniproAlertId = null;
+        function toggleAutoFlySelected() {
+            if (!isOperator || !selectedTargetKey || !markers.has(selectedTargetKey)) return;
+            const item = markers.get(selectedTargetKey);
+            item.autoFly = !item.autoFly;
+            updateMarkerPopup(item);
+            syncAutoFlyUI();
+        }
 
-        if (firebaseConfigured && db) {
-            db.ref('monitoring/status').on('value', snap => {
-                const { value, alertId } = unpackStatusPayload(snap.val());
-                if (value && statusPalette[value]) {
-                    const statusChanged = krStatus !== value;
-                    const alertTriggered = Boolean(alertId && alertId !== lastKrAlertId);
-                    lastKrAlertId = alertId;
-                    krStatus = value;
-                    applyStatusVisuals(krStatus);
-                    if (initialRemoteStatusLoaded && !isOperator && (alertTriggered || statusChanged) && (value === 'red' || value === 'yellow')) {
-                        triggerAlarmVoice('Криворізький район', value);
-                    }
-                    initialRemoteStatusLoaded = true;
-                }
+        setInterval(() => {
+            markers.forEach(item => {
+                if (!item.autoFly || item.speed <= 0) return;
+                const cur = item.marker.getLatLng();
+                const rad = ((item.angle || 0) * Math.PI) / 180;
+                const stepDeg = (item.speed / 3600) * 0.009;
+                const nextLat = cur.lat + Math.cos(rad) * stepDeg;
+                const nextLng = cur.lng + Math.sin(rad) * stepDeg;
+                item.marker.setLatLng([nextLat, nextLng]);
+                item.trail.push([nextLat, nextLng]);
+                updateTrailLine(item);
+                updateCourseLine(item);
+                updateMarkerPopup(item);
             });
+        }, 1000);
 
-            db.ref('monitoring/dniproStatus').on('value', snap => {
-                const { value, alertId } = unpackStatusPayload(snap.val());
-                if (value && statusPalette[value]) {
-                    const statusChanged = dniproStatus !== value;
-                    const alertTriggered = Boolean(alertId && alertId !== lastDniproAlertId);
-                    lastDniproAlertId = alertId;
-                    dniproStatus = value;
-                    applyDniproStatusVisuals(dniproStatus);
-                    if (initialRemoteStatusLoaded && !isOperator && (alertTriggered || statusChanged) && (value === 'red' || value === 'yellow')) {
-                        triggerAlarmVoice('Дніпропетровський район', value);
-                    }
-                }
-            });
+        function removeMarkerById(id, reasonText, tone = 'green') {
+            const item = markers.get(id);
+            if (!item) return;
+            if (item.courseLine) map.removeLayer(item.courseLine);
+            if (item.trailLine) map.removeLayer(item.trailLine);
+            map.removeLayer(item.marker);
+            markers.delete(id);
+            if (selectedTargetKey === id) selectedTargetKey = null;
+            updateAirCounterUI();
+            syncDeleteSelectedUI();
+            syncAutoFlyUI();
+            if (reasonText) {
+                appendFeed(`${reasonText} — ${formatTargetTitle(item.target.name, item.count)}`, 'Позначку знято з карти', tone);
+            }
+        }
 
-            db.ref('monitoring/markers').on('value', snap => {
-                const remoteMap = snap.val() || {};
-                const remoteIds = new Set(Object.keys(remoteMap));
+        function deleteSelectedMarker() {
+            if (!isOperator || !selectedTargetKey) return;
+            removeMarkerById(selectedTargetKey, 'Видалено', 'green');
+        }
 
-                markers = markers.filter(item => {
-                    if (!remoteIds.has(item.id)) {
-                        item.autoFly = false;
-                        removeMarkerLayers(item);
-                        if (activeMarkerItem === item) {
-                            activeMarkerItem = null;
-                            aimClickMode = false;
-                            syncAutoFlyUI();
-                            syncAimClickUI();
-                            syncDeleteSelectedUI();
-                        }
-                        return false;
-                    }
-                    return true;
-                });
+        function markSelectedLost() {
+            if (!isOperator || !selectedTargetKey) return;
+            removeMarkerById(selectedTargetKey, 'Локаційно втрачено', 'yellow');
+        }
 
-                for (const id of remoteIds) {
-                    createOrUpdateMarkerFromData(id, remoteMap[id], false);
-                }
-                updateAirCounterUI();
-            });
+        function markSelectedAirDef() {
+            if (!isOperator || !selectedTargetKey) return;
+            removeMarkerById(selectedTargetKey, 'Збито ППО', 'green');
+        }
 
-            const seenFeedKeys = new Set();
-            db.ref('monitoring/feed').limitToLast(30).on('child_added', snap => {
-                if (seenFeedKeys.has(snap.key)) return;
-                seenFeedKeys.add(snap.key);
-                const val = snap.val();
-                if (val) appendFeedEntry(val);
-            });
+        function clearMarkers() {
+            if (!isOperator) return;
+            Array.from(markers.keys()).forEach(id => removeMarkerById(id));
+            appendFeed('Карту очищено', 'Усі повітряні цілі видалено', 'green');
         }
 
         updateSoundButtonUI();
-        applyStatusVisuals(krStatus);
-        applyDniproStatusVisuals(dniproStatus);
-        updateAirCounterUI();
+        applyRegionVisuals();
         updateRoleUI();
     </script>
 </body>
