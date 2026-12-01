@@ -330,6 +330,12 @@
             will-change: transform;
         }
 
+        .course-arrow-marker {
+            background: transparent !important;
+            border: none !important;
+            pointer-events: none !important;
+        }
+
         .marker-slot {
             position: relative;
             width: 56px;
@@ -1015,24 +1021,52 @@
             }
         }
 
-        function updateCourseLine(item) {
+        function clearCourseVisuals(item) {
             if (!item) return;
             if (item.courseLine) {
                 map.removeLayer(item.courseLine);
                 item.courseLine = null;
             }
+            if (item.courseArrow) {
+                map.removeLayer(item.courseArrow);
+                item.courseArrow = null;
+            }
+        }
+
+        function updateCourseLine(item) {
+            if (!item) return;
+            clearCourseVisuals(item);
             if (!isOperator || item.id !== selectedTargetKey) return;
+
             const latlng = item.marker.getLatLng();
-            const rad = ((item.angle || 0) * Math.PI) / 180;
+            const angle = Number(item.angle) || 0;
+            const rad = (angle * Math.PI) / 180;
             const distDeg = 0.35;
             const endLat = latlng.lat + Math.cos(rad) * distDeg;
             const endLng = latlng.lng + Math.sin(rad) * distDeg;
-            item.courseLine = L.polyline([latlng, [endLat, endLng]], {
+            const endLatLng = [endLat, endLng];
+
+            item.courseLine = L.polyline([latlng, endLatLng], {
                 pane: 'courseLinePane',
-                color: '#facc15',
+                color: '#ffffff',
                 weight: 2,
-                dashArray: '6 5',
+                dashArray: '5 5',
                 opacity: 0.9
+            }).addTo(map);
+
+            const arrowIcon = L.divIcon({
+                className: 'course-arrow-marker',
+                html: `<svg width="16" height="16" viewBox="0 0 24 24" style="transform: rotate(${angle}deg); filter: drop-shadow(0 1px 2px rgba(0,0,0,0.85));">
+                    <path fill="#ffffff" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round" d="M12 2 L20 20 L12 15.5 L4 20 Z"/>
+                </svg>`,
+                iconSize: [16, 16],
+                iconAnchor: [8, 8]
+            });
+
+            item.courseArrow = L.marker(endLatLng, {
+                pane: 'courseLinePane',
+                icon: arrowIcon,
+                interactive: false
             }).addTo(map);
         }
 
@@ -1712,6 +1746,7 @@
                 trail: [[latlng.lat, latlng.lng]],
                 trailLine: null,
                 courseLine: null,
+                courseArrow: null,
                 marker: null
             };
 
@@ -1752,16 +1787,32 @@
             return item;
         }
 
+        function computeBearingDeg(fromLatLng, toLatLng) {
+            const lat1 = (fromLatLng.lat * Math.PI) / 180;
+            const lat2 = (toLatLng.lat * Math.PI) / 180;
+            const dLng = ((toLatLng.lng - fromLatLng.lng) * Math.PI) / 180;
+            const y = Math.sin(dLng) * Math.cos(lat2);
+            const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLng);
+            let deg = (Math.atan2(y, x) * 180) / Math.PI;
+            if (deg > 180) deg -= 360;
+            if (deg < -180) deg += 360;
+            return Math.round(deg);
+        }
+
         map.on('click', function (e) {
             if (!isOperator) return;
             if (aimClickMode && selectedTargetKey && markers.has(selectedTargetKey)) {
                 const item = markers.get(selectedTargetKey);
                 const cur = item.marker.getLatLng();
-                const deg = (Math.atan2(e.latlng.lng - cur.lng, e.latlng.lat - cur.lat) * 180) / Math.PI;
-                setSelectedRotation(Math.round(deg));
-                commitRotationChange();
+                const deg = computeBearingDeg(cur, e.latlng);
+                setSelectedRotation(deg);
+                item.autoFly = true;
+                syncAutoFlyUI();
+                updateCourseLine(item);
+                updateMarkerPopup(item);
                 aimClickMode = false;
                 syncAimClickUI();
+                appendFeed(`Курс задано: ${formatTargetTitle(item.target.name, item.count)}`, `Напрям ${deg}°, автополёт увімкнено`, 'yellow');
                 return;
             }
             spawnTargetAt(e.latlng, selectedToolKey);
@@ -1843,7 +1894,7 @@
         function removeMarkerById(id, reasonText, tone = 'green') {
             const item = markers.get(id);
             if (!item) return;
-            if (item.courseLine) map.removeLayer(item.courseLine);
+            clearCourseVisuals(item);
             if (item.trailLine) map.removeLayer(item.trailLine);
             map.removeLayer(item.marker);
             markers.delete(id);
