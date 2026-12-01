@@ -262,7 +262,7 @@
         .btn-autofly:hover { background: #475569; }
         .btn-autofly.active { background: #0d9488; border-color: #2dd4bf; box-shadow: 0 0 10px rgba(45, 212, 191, 0.35); }
         .btn-aim { background: #334155; border: 1px solid #475569; }
-        .btn-aim:hover { background: #475569; }
+        .btn-aim:hover:not(:disabled) { background: #475569; }
         .btn-aim.active { background: #2563eb; border-color: #60a5fa; box-shadow: 0 0 10px rgba(96, 165, 250, 0.45); }
         .btn-lost { background: #475569; border: 1px solid #64748b; }
         .btn-lost:hover:not(:disabled) { background: #64748b; }
@@ -1033,6 +1033,14 @@
             }
         }
 
+        function stepAlongCourse(latlng, angleDeg, distLatDeg) {
+            const rad = ((Number(angleDeg) || 0) * Math.PI) / 180;
+            const cosLat = Math.max(0.1, Math.cos((latlng.lat * Math.PI) / 180));
+            const nextLat = latlng.lat + Math.cos(rad) * distLatDeg;
+            const nextLng = latlng.lng + (Math.sin(rad) * distLatDeg) / cosLat;
+            return L.latLng(nextLat, nextLng);
+        }
+
         function updateCourseLine(item) {
             if (!item) return;
             clearCourseVisuals(item);
@@ -1040,27 +1048,23 @@
 
             const latlng = item.marker.getLatLng();
             const angle = Number(item.angle) || 0;
-            const rad = (angle * Math.PI) / 180;
-            const distDeg = 0.35;
-            const endLat = latlng.lat + Math.cos(rad) * distDeg;
-            const endLng = latlng.lng + Math.sin(rad) * distDeg;
-            const endLatLng = [endLat, endLng];
+            const endLatLng = item.aimTarget ? item.aimTarget : stepAlongCourse(latlng, angle, 0.25);
 
             item.courseLine = L.polyline([latlng, endLatLng], {
                 pane: 'courseLinePane',
                 color: '#ffffff',
-                weight: 2,
+                weight: 1.8,
                 dashArray: '5 5',
-                opacity: 0.9
+                opacity: 0.92
             }).addTo(map);
 
             const arrowIcon = L.divIcon({
                 className: 'course-arrow-marker',
-                html: `<svg width="16" height="16" viewBox="0 0 24 24" style="transform: rotate(${angle}deg); filter: drop-shadow(0 1px 2px rgba(0,0,0,0.85));">
+                html: `<svg width="14" height="14" viewBox="0 0 24 24" style="transform: rotate(${angle}deg); filter: drop-shadow(0 1px 2px rgba(0,0,0,0.9));">
                     <path fill="#ffffff" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round" d="M12 2 L20 20 L12 15.5 L4 20 Z"/>
                 </svg>`,
-                iconSize: [16, 16],
-                iconAnchor: [8, 8]
+                iconSize: [14, 14],
+                iconAnchor: [7, 7]
             });
 
             item.courseArrow = L.marker(endLatLng, {
@@ -1104,7 +1108,10 @@
         function syncAimClickUI() {
             const btn = document.getElementById('btnAimClick');
             const mapEl = document.getElementById('map');
+            const hasSel = !!(selectedTargetKey && markers.has(selectedTargetKey));
+            if (!hasSel) aimClickMode = false;
             if (btn) {
+                btn.disabled = !hasSel;
                 btn.classList.toggle('active', aimClickMode);
                 btn.innerHTML = aimClickMode
                     ? '<i class="fa-solid fa-crosshairs"></i> Курс за кліком: увімк'
@@ -1723,6 +1730,7 @@
                 updateCourseLine(m);
             });
             syncAutoFlyUI();
+            syncAimClickUI();
             syncDeleteSelectedUI();
         }
 
@@ -1742,6 +1750,7 @@
                 speed,
                 altitude,
                 angle,
+                aimTarget: null,
                 autoFly: false,
                 trail: [[latlng.lat, latlng.lng]],
                 trailLine: null,
@@ -1766,8 +1775,12 @@
             item.marker = marker;
             updateMarkerPopup(item);
 
-            marker.on('click', () => selectTargetMarker(id));
+            marker.on('click', (ev) => {
+                L.DomEvent.stopPropagation(ev);
+                selectTargetMarker(id);
+            });
             marker.on('drag', () => {
+                item.aimTarget = null;
                 updateCourseLine(item);
                 updateMarkerPopup(item);
             });
@@ -1787,13 +1800,12 @@
             return item;
         }
 
+        // Точный расчёт азимута на карте (0° = север, 90° = восток, ±180° = юг, -90° = запад)
         function computeBearingDeg(fromLatLng, toLatLng) {
-            const lat1 = (fromLatLng.lat * Math.PI) / 180;
-            const lat2 = (toLatLng.lat * Math.PI) / 180;
-            const dLng = ((toLatLng.lng - fromLatLng.lng) * Math.PI) / 180;
-            const y = Math.sin(dLng) * Math.cos(lat2);
-            const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLng);
-            let deg = (Math.atan2(y, x) * 180) / Math.PI;
+            const meanLatRad = (((fromLatLng.lat + toLatLng.lat) / 2) * Math.PI) / 180;
+            const dLat = toLatLng.lat - fromLatLng.lat;
+            const dLng = (toLatLng.lng - fromLatLng.lng) * Math.cos(meanLatRad);
+            let deg = (Math.atan2(dLng, dLat) * 180) / Math.PI;
             if (deg > 180) deg -= 360;
             if (deg < -180) deg += 360;
             return Math.round(deg);
@@ -1801,18 +1813,19 @@
 
         map.on('click', function (e) {
             if (!isOperator) return;
-            if (aimClickMode && selectedTargetKey && markers.has(selectedTargetKey)) {
+            if (aimClickMode) {
+                if (!selectedTargetKey || !markers.has(selectedTargetKey)) {
+                    aimClickMode = false;
+                    syncAimClickUI();
+                    return;
+                }
                 const item = markers.get(selectedTargetKey);
                 const cur = item.marker.getLatLng();
                 const deg = computeBearingDeg(cur, e.latlng);
-                setSelectedRotation(deg);
-                item.autoFly = true;
-                syncAutoFlyUI();
+                item.aimTarget = L.latLng(e.latlng.lat, e.latlng.lng);
+                setSelectedRotation(deg, true);
                 updateCourseLine(item);
                 updateMarkerPopup(item);
-                aimClickMode = false;
-                syncAimClickUI();
-                appendFeed(`Курс задано: ${formatTargetTitle(item.target.name, item.count)}`, `Напрям ${deg}°, автополёт увімкнено`, 'yellow');
                 return;
             }
             spawnTargetAt(e.latlng, selectedToolKey);
@@ -1835,12 +1848,13 @@
             updateAirCounterUI();
         }
 
-        function setSelectedRotation(deg) {
+        function setSelectedRotation(deg, keepAimTarget = false) {
             const val = Math.max(-180, Math.min(180, Number(deg) || 0));
             document.getElementById('angleSlider').value = val;
             document.getElementById('angleLabel').textContent = `${val}°`;
             if (!selectedTargetKey || !markers.has(selectedTargetKey)) return;
             const item = markers.get(selectedTargetKey);
+            if (!keepAimTarget) item.aimTarget = null;
             item.angle = val;
             applyMarkerTransform(item);
             updateCourseLine(item);
@@ -1852,7 +1866,7 @@
             let nxt = cur + delta;
             if (nxt > 180) nxt -= 360;
             if (nxt < -180) nxt += 360;
-            setSelectedRotation(nxt);
+            setSelectedRotation(nxt, false);
         }
 
         function commitRotationChange() {
@@ -1879,12 +1893,10 @@
             markers.forEach(item => {
                 if (!item.autoFly || item.speed <= 0) return;
                 const cur = item.marker.getLatLng();
-                const rad = ((item.angle || 0) * Math.PI) / 180;
                 const stepDeg = (item.speed / 3600) * 0.009;
-                const nextLat = cur.lat + Math.cos(rad) * stepDeg;
-                const nextLng = cur.lng + Math.sin(rad) * stepDeg;
-                item.marker.setLatLng([nextLat, nextLng]);
-                item.trail.push([nextLat, nextLng]);
+                const nextPos = stepAlongCourse(cur, item.angle || 0, stepDeg);
+                item.marker.setLatLng(nextPos);
+                item.trail.push([nextPos.lat, nextPos.lng]);
                 updateTrailLine(item);
                 updateCourseLine(item);
                 updateMarkerPopup(item);
@@ -1900,6 +1912,7 @@
             markers.delete(id);
             if (selectedTargetKey === id) selectedTargetKey = null;
             updateAirCounterUI();
+            syncAimClickUI();
             syncDeleteSelectedUI();
             syncAutoFlyUI();
             if (reasonText) {
