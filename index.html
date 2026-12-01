@@ -755,7 +755,6 @@
     </footer>
 
     <script>
-        // 1. Вставь сюда данные из Firebase Realtime Database
         const firebaseConfig = {
             apiKey: "YOUR_API_KEY",
             authDomain: "YOUR_PROJECT.firebaseapp.com",
@@ -766,10 +765,7 @@
             appId: "YOUR_APP_ID"
         };
 
-        // 2. Придумай ваш общий код оператора (для тебя и напарника)
         const OPERATOR_CODE = "KR2026";
-
-        // 3. Ключ MapTiler
         const MAPTILER_KEY = "VBB1DeGsgsWB94m1vEfH";
         const MAPTILER_STYLE = "streets-v2";
 
@@ -782,7 +778,6 @@
             db = firebase.database();
         }
 
-        // Голосове сповіщення при тривозі
         let soundEnabled = localStorage.getItem('kr_voice_enabled') !== '0';
         let voicesCache = [];
         let pendingSpeechText = null;
@@ -1031,6 +1026,7 @@
                 map.removeLayer(item.courseArrow);
                 item.courseArrow = null;
             }
+            item.lastArrowAngle = null;
         }
 
         function stepAlongCourse(latlng, angleDeg, distLatDeg) {
@@ -1041,37 +1037,66 @@
             return L.latLng(nextLat, nextLng);
         }
 
+        function getCourseArrowHtml(angle) {
+            return `<svg width="14" height="14" viewBox="0 0 24 24" style="transform: rotate(${angle}deg); filter: drop-shadow(0 1px 2px rgba(0,0,0,0.9));">
+                <path fill="#ffffff" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round" d="M12 2 L20 20 L12 15.5 L4 20 Z"/>
+            </svg>`;
+        }
+
         function updateCourseLine(item) {
             if (!item) return;
-            clearCourseVisuals(item);
-            if (!isOperator || item.id !== selectedTargetKey) return;
+            if (!isOperator || item.id !== selectedTargetKey) {
+                clearCourseVisuals(item);
+                return;
+            }
 
             const latlng = item.marker.getLatLng();
             const angle = Number(item.angle) || 0;
             const endLatLng = item.aimTarget ? item.aimTarget : stepAlongCourse(latlng, angle, 0.25);
 
-            item.courseLine = L.polyline([latlng, endLatLng], {
-                pane: 'courseLinePane',
-                color: '#ffffff',
-                weight: 1.8,
-                dashArray: '5 5',
-                opacity: 0.92
-            }).addTo(map);
+            if (!item.courseLine) {
+                item.courseLine = L.polyline([latlng, endLatLng], {
+                    pane: 'courseLinePane',
+                    color: '#ffffff',
+                    weight: 1.8,
+                    dashArray: '5 5',
+                    opacity: 0.92
+                }).addTo(map);
+            } else {
+                item.courseLine.setLatLngs([latlng, endLatLng]);
+            }
 
-            const arrowIcon = L.divIcon({
-                className: 'course-arrow-marker',
-                html: `<svg width="14" height="14" viewBox="0 0 24 24" style="transform: rotate(${angle}deg); filter: drop-shadow(0 1px 2px rgba(0,0,0,0.9));">
-                    <path fill="#ffffff" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round" d="M12 2 L20 20 L12 15.5 L4 20 Z"/>
-                </svg>`,
-                iconSize: [14, 14],
-                iconAnchor: [7, 7]
-            });
-
-            item.courseArrow = L.marker(endLatLng, {
-                pane: 'courseLinePane',
-                icon: arrowIcon,
-                interactive: false
-            }).addTo(map);
+            if (!item.courseArrow) {
+                const arrowIcon = L.divIcon({
+                    className: 'course-arrow-marker',
+                    html: getCourseArrowHtml(angle),
+                    iconSize: [14, 14],
+                    iconAnchor: [7, 7]
+                });
+                item.courseArrow = L.marker(endLatLng, {
+                    pane: 'courseLinePane',
+                    icon: arrowIcon,
+                    interactive: false
+                }).addTo(map);
+                item.lastArrowAngle = angle;
+            } else {
+                item.courseArrow.setLatLng(endLatLng);
+                if (item.lastArrowAngle !== angle) {
+                    const arrowEl = item.courseArrow.getElement();
+                    const svgEl = arrowEl ? arrowEl.querySelector('svg') : null;
+                    if (svgEl) {
+                        svgEl.style.transform = `rotate(${angle}deg)`;
+                    } else {
+                        item.courseArrow.setIcon(L.divIcon({
+                            className: 'course-arrow-marker',
+                            html: getCourseArrowHtml(angle),
+                            iconSize: [14, 14],
+                            iconAnchor: [7, 7]
+                        }));
+                    }
+                    item.lastArrowAngle = angle;
+                }
+            }
         }
 
         function updateTrailLine(item) {
@@ -1253,7 +1278,6 @@
         map.createPane('courseLinePane');
         map.getPane('courseLinePane').style.zIndex = 430;
 
-        // Границы Криворожского района (не трогаем)
         const krGeoJson = {
             "type": "FeatureCollection",
             "features": [
@@ -1264,7 +1288,6 @@
             ]
         };
 
-        // Границы Днепропетровского района
         const dniproGeoJson = {
             "type": "FeatureCollection",
             "features": [
@@ -1692,8 +1715,7 @@
             return `<div class="marker-slot"><div class="target-icon-wrap">${item.target.svg}</div>${badgeHtml}</div>`;
         }
 
-        function updateMarkerPopup(item) {
-            const latlng = item.marker.getLatLng();
+        function buildMarkerPopupHtml(item, latlng) {
             const cnt = sanitizeCount(item.count);
             const title = formatTargetTitle(item.target.name, cnt);
             const etaHours = item.speed > 0 ? (L.latLng(47.9105, 33.3918).distanceTo(latlng) / 1000) / item.speed : null;
@@ -1701,7 +1723,7 @@
                 ? (etaHours < 1 ? `${Math.max(1, Math.round(etaHours * 60))} хв` : `${etaHours.toFixed(1)} год`)
                 : '—';
 
-            item.marker.bindPopup(`
+            return `
                 <div class="target-card">
                     <div class="target-card-header">
                         <div class="target-card-name">${title}</div>
@@ -1712,7 +1734,20 @@
                     <div class="target-card-row"><span class="target-card-label">До КР:</span><span class="target-card-val eta">${etaText}</span></div>
                     <div class="target-card-footer"><span>Курс: ${item.angle || 0}°</span><span>${item.autoFly ? 'Автополёт' : 'Ручний'}</span></div>
                 </div>
-            `);
+            `;
+        }
+
+        function updateMarkerPopup(item, force = false) {
+            const latlng = item.marker.getLatLng();
+            const sig = `${sanitizeCount(item.count)}|${item.speed}|${item.altitude}|${item.angle || 0}|${item.autoFly ? 1 : 0}|${latlng.lat.toFixed(2)}|${latlng.lng.toFixed(2)}`;
+            if (!force && item.lastPopupSig === sig) return;
+            item.lastPopupSig = sig;
+            const html = buildMarkerPopupHtml(item, latlng);
+            if (item.marker.getPopup()) {
+                item.marker.setPopupContent(html);
+            } else {
+                item.marker.bindPopup(html);
+            }
         }
 
         function selectTargetMarker(id) {
@@ -1753,6 +1788,10 @@
                 aimTarget: null,
                 autoFly: false,
                 trail: [[latlng.lat, latlng.lng]],
+                lastTrailPoint: [latlng.lat, latlng.lng],
+                lastPopupUpdate: 0,
+                lastPopupSig: '',
+                lastArrowAngle: null,
                 trailLine: null,
                 courseLine: null,
                 courseArrow: null,
@@ -1773,7 +1812,7 @@
             }).addTo(map);
 
             item.marker = marker;
-            updateMarkerPopup(item);
+            updateMarkerPopup(item, true);
 
             marker.on('click', (ev) => {
                 L.DomEvent.stopPropagation(ev);
@@ -1782,14 +1821,15 @@
             marker.on('drag', () => {
                 item.aimTarget = null;
                 updateCourseLine(item);
-                updateMarkerPopup(item);
+                updateMarkerPopup(item, true);
             });
             marker.on('dragend', () => {
                 const p = marker.getLatLng();
                 item.trail.push([p.lat, p.lng]);
+                item.lastTrailPoint = [p.lat, p.lng];
                 updateTrailLine(item);
                 updateCourseLine(item);
-                updateMarkerPopup(item);
+                updateMarkerPopup(item, true);
             });
 
             markers.set(id, item);
@@ -1800,7 +1840,6 @@
             return item;
         }
 
-        // Точный расчёт азимута на карте (0° = север, 90° = восток, ±180° = юг, -90° = запад)
         function computeBearingDeg(fromLatLng, toLatLng) {
             const meanLatRad = (((fromLatLng.lat + toLatLng.lat) / 2) * Math.PI) / 180;
             const dLat = toLatLng.lat - fromLatLng.lat;
@@ -1825,7 +1864,7 @@
                 item.aimTarget = L.latLng(e.latlng.lat, e.latlng.lng);
                 setSelectedRotation(deg, true);
                 updateCourseLine(item);
-                updateMarkerPopup(item);
+                updateMarkerPopup(item, true);
                 return;
             }
             spawnTargetAt(e.latlng, selectedToolKey);
@@ -1844,7 +1883,7 @@
                 iconAnchor: [28, 22]
             }));
             applyMarkerTransform(item);
-            updateMarkerPopup(item);
+            updateMarkerPopup(item, true);
             updateAirCounterUI();
         }
 
@@ -1858,7 +1897,7 @@
             item.angle = val;
             applyMarkerTransform(item);
             updateCourseLine(item);
-            updateMarkerPopup(item);
+            updateMarkerPopup(item, true);
         }
 
         function stepRotation(delta) {
@@ -1885,23 +1924,44 @@
             if (!isOperator || !selectedTargetKey || !markers.has(selectedTargetKey)) return;
             const item = markers.get(selectedTargetKey);
             item.autoFly = !item.autoFly;
-            updateMarkerPopup(item);
+            updateMarkerPopup(item, true);
             syncAutoFlyUI();
         }
 
-        setInterval(() => {
-            markers.forEach(item => {
-                if (!item.autoFly || item.speed <= 0) return;
-                const cur = item.marker.getLatLng();
-                const stepDeg = (item.speed / 3600) * 0.009;
-                const nextPos = stepAlongCourse(cur, item.angle || 0, stepDeg);
-                item.marker.setLatLng(nextPos);
-                item.trail.push([nextPos.lat, nextPos.lng]);
-                updateTrailLine(item);
-                updateCourseLine(item);
-                updateMarkerPopup(item);
-            });
-        }, 1000);
+        // Плавный полёт всех целей в одном цикле requestAnimationFrame по реальному dt
+        let lastFrameTime = performance.now();
+        function smoothFlightLoop(now) {
+            const rawDt = (now - lastFrameTime) / 1000;
+            lastFrameTime = now;
+            const dtSec = Math.min(0.15, Math.max(0, rawDt));
+
+            if (dtSec > 0) {
+                markers.forEach(item => {
+                    if (!item.autoFly || item.speed <= 0) return;
+                    const cur = item.marker.getLatLng();
+                    const stepDeg = (item.speed / 3600) * 0.009 * dtSec;
+                    const nextPos = stepAlongCourse(cur, item.angle || 0, stepDeg);
+                    item.marker.setLatLng(nextPos);
+                    updateCourseLine(item);
+
+                    const lastPt = item.lastTrailPoint || [cur.lat, cur.lng];
+                    const movedSq = (nextPos.lat - lastPt[0]) ** 2 + (nextPos.lng - lastPt[1]) ** 2;
+                    if (movedSq >= 0.0005 * 0.0005) {
+                        item.trail.push([nextPos.lat, nextPos.lng]);
+                        item.lastTrailPoint = [nextPos.lat, nextPos.lng];
+                        updateTrailLine(item);
+                    }
+
+                    if (item.marker.isPopupOpen() && now - (item.lastPopupUpdate || 0) >= 400) {
+                        item.lastPopupUpdate = now;
+                        updateMarkerPopup(item, false);
+                    }
+                });
+            }
+
+            requestAnimationFrame(smoothFlightLoop);
+        }
+        requestAnimationFrame(smoothFlightLoop);
 
         function removeMarkerById(id, reasonText, tone = 'green') {
             const item = markers.get(id);
